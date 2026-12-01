@@ -1,7 +1,7 @@
 /**
  * ================================================================
  * CETPRO JOAQUÍN LÓPEZ ANTAY — JavaScript Principal
- * script.js | Versión 1.0 | Paso 1 — Header / Navbar
+ * main.js | Versión 2.0 — datos del contrato con el Sistema de Gestión Académica
  * Vanilla JS puro (ES6+) — Sin librerías externas
  * ================================================================
  */
@@ -9,24 +9,32 @@
 'use strict';
 
 /* ════════════════════════════════════════════════════════════════
-   ⚠️ CONFIGURACIÓN — editar aquí los datos de contacto y redes
+   DATOS DEL SITIO
+   Los inserta el servidor a partir de las vistas contenido.v_* del
+   Sistema de Gestión Académica (contrato con la web institucional).
+   Viajan en <script id="datos-sitio" type="application/json">.
    ════════════════════════════════════════════════════════════════ */
-const CONFIG = {
-  // Número de WhatsApp con código de país, sin "+" ni espacios (ej.: 51987654321)
-  whatsapp: '51900000000',
-  facebook: 'https://www.facebook.com/joaquin.lopezantay',
-  youtube:  'https://www.youtube.com/channel/UCECSHifrlczh9HVelccs7hQ',
-  // ID del video destacado: lo que va después de "v=" en el enlace de YouTube.
-  // Vacío = se muestra un aviso de "próximamente".
-  youtubeVideo: '',
-  // Carpeta de fotos de las carreras. Nombres: <carrera>-1.jpg, <carrera>-2.jpg, <carrera>-3.jpg
-  // (ej.: panaderia-1.jpg). La -1 aparece en la tarjeta; las tres, en "Ver Detalles".
-  rutaFotos: 'img/carreras/',
-  fotosPorCarrera: 3,
-};
+const DATOS_SITIO = (() => {
+  try { return JSON.parse(document.getElementById('datos-sitio')?.textContent || '{}'); }
+  catch { return {}; }
+})();
+// La galería propia de la web no existe en el contrato: queda vacía y el mural se oculta.
+DATOS_SITIO.galeria = Array.isArray(DATOS_SITIO.galeria) ? DATOS_SITIO.galeria : [];
 
-const enlaceWhatsApp = (texto) =>
-  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
+// Enlaces a redes: salen de contenido.v_enlaces (si no hay, el botón se oculta).
+const CONFIG = {
+  whatsapp: '',      // número para wa.me, deducido de un enlace https://wa.me/...
+  facebook: '',
+  youtube:  '',
+  youtubeVideo: '',  // propio de la web (variable de entorno), no del contrato
+  testimonios: [],
+};
+Object.entries(DATOS_SITIO.config || {}).forEach(([clave, valor]) => {
+  if (typeof valor === 'string') CONFIG[clave] = valor;
+});
+
+const enlaceWhatsApp = (texto) => CONFIG.whatsapp
+  ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}` : '';
 
 /* ────────────────────────────────────────────────────────────────
    MÓDULO 1: MENÚ HAMBURGUESA
@@ -377,10 +385,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Inicializar módulos — Paso 3: Inscripción y Footer
   AcordeonFAQ.init();
-  FormularioInscripcion.init();
 
   // Inicializar módulos — Paso 4: Hero, fotos y redes
-  Retablo.init(prefiereMenosMovimiento);
+
   FotosCarreras.init();
   Redes.init();
 
@@ -400,158 +407,9 @@ document.addEventListener('DOMContentLoaded', () => {
    Catálogo estático con toda la información de cada programa.
    Se consume desde ModalCarreras para poblar el modal dinámico.
    ──────────────────────────────────────────────────────────────── */
-const CARRERAS_DATA = {
-
-  gastronomia: {
-    nombre:      'Servicio Básico Gastronómico',
-    ciclo:       'Ciclo Auxiliar Técnico',
-    duracion:    '1 Año de estudio',
-    color:       '#B84E0C',
-    colorSoft:   'rgba(184,78,12,0.10)',
-    descripcion: 'Aprenderás técnicas profesionales de preparación de alimentos, gestión de cocina, manipulación higiénica de alimentos y atención al cliente en establecimientos gastronómicos. Perfecto para emprender tu propio negocio o trabajar en restaurantes y hoteles.',
-    requisitos: [
-      'Certificado de estudios primarios o secundarios',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Certificado de salud (se tramita en el CESAMICA)',
-      'Tener entre 15 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-  panaderia: {
-    nombre:      'Panadería',
-    ciclo:       'Ciclo Auxiliar Técnico',
-    duracion:    '1 Año de estudio',
-    color:       '#9A6A00',
-    colorSoft:   'rgba(154,106,0,0.10)',
-    descripcion: 'Domina técnicas de panadería artesanal e industrial, pastelería básica y producción de panes tradicionales ayacuchanos y modernos. Desarrolla las habilidades para abrir tu propia panadería o trabajar en la industria alimentaria.',
-    requisitos: [
-      'Certificado de estudios primarios completos',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Certificado de salud actualizado',
-      'Tener entre 15 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-  adultomayor: {
-    nombre:      'Cuidado del Adulto Mayor',
-    ciclo:       'Ciclo Auxiliar Técnico',
-    duracion:    '1 Año de estudio',
-    color:       '#C0262D',
-    colorSoft:   'rgba(192,38,45,0.10)',
-    descripcion: 'Adquiere las competencias para brindar cuidados básicos de salud, asistencia personal, movilización segura y actividades de bienestar y recreación para adultos mayores. Carrera con alta demanda en hogares, centros de reposo y servicios de salud.',
-    requisitos: [
-      'Secundaria completa (obligatorio)',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Certificado de salud y de buena conducta',
-      'Tener entre 18 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)'],
-  },
-
-  casas: {
-    nombre:      'Mantenimiento de Casas',
-    ciclo:       'Ciclo Auxiliar Técnico',
-    duracion:    '1 Año de estudio',
-    color:       '#0A6C9E',
-    colorSoft:   'rgba(10,108,158,0.10)',
-    descripcion: 'Aprende plomería básica, instalaciones eléctricas domiciliarias seguras, pintura de interiores y exteriores, y carpintería básica. Una formación práctica para trabajar de forma independiente o en empresas de construcción y mantenimiento.',
-    requisitos: [
-      'Certificado de estudios primarios',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Tener entre 15 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-  estilismo: {
-    nombre:      'Estilismo',
-    ciclo:       'Ciclo Técnico',
-    duracion:    '2 Años de estudio',
-    color:       '#1A7F26',
-    colorSoft:   'rgba(26,127,38,0.10)',
-    descripcion: 'Formación completa en corte de cabello, peinados, coloración, tratamientos capilares, manicura y pedicura para damas y caballeros. Al egresar tendrás las herramientas para abrir tu propio salón de belleza o trabajar en centros estéticos reconocidos.',
-    requisitos: [
-      'Secundaria completa (obligatorio)',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Certificado de salud actualizado',
-      'Tener entre 16 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-  electronico: {
-    nombre:      'Mantenimiento Electrónico',
-    ciclo:       'Ciclo Técnico',
-    duracion:    '2 Años de estudio',
-    color:       '#0A5F8C',
-    colorSoft:   'rgba(10,95,140,0.10)',
-    descripcion: 'Aprende a diagnosticar y reparar equipos electrónicos: televisores, equipos de sonido, celulares y electrodomésticos. Incluye soldadura, lectura de circuitos y gestión de taller. Alta demanda laboral en Ayacucho y a nivel nacional.',
-    requisitos: [
-      'Secundaria completa (obligatorio)',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Tener entre 16 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-  confeccion: {
-    nombre:      'Confección de Prendas',
-    ciclo:       'Ciclo Técnico',
-    duracion:    '2 Años de estudio',
-    color:       '#B84E0C',
-    colorSoft:   'rgba(184,78,12,0.10)',
-    descripcion: 'Diseña, traza, corta y confecciona prendas de vestir utilizando máquinas industriales de coser y overlook. Aprende patronaje, transformaciones y escalado. Ideal para emprender tu propio taller o insertarte en la industria textil local.',
-    requisitos: [
-      'Certificado de estudios primarios completos',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Tener entre 15 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-  soporte: {
-    nombre:      'Soporte Técnico',
-    ciclo:       'Ciclo Técnico',
-    duracion:    '2 Años de estudio',
-    color:       '#0A6C9E',
-    colorSoft:   'rgba(10,108,158,0.10)',
-    descripcion: 'Formación en mantenimiento preventivo y correctivo de computadoras, instalación de sistemas operativos y software, configuración de redes básicas y soporte a usuarios. Una de las carreras con mayor empleabilidad en el sector público y privado.',
-    requisitos: [
-      'Secundaria completa (obligatorio)',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Conocimientos básicos de computadora (deseable)',
-      'Tener entre 16 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-  administrativo: {
-    nombre:      'Apoyo Administrativo',
-    ciclo:       'Ciclo Técnico',
-    duracion:    '2 Años de estudio',
-    color:       '#1A7F26',
-    colorSoft:   'rgba(26,127,38,0.10)',
-    descripcion: 'Capacitación en contabilidad básica, gestión y organización documental, digitación avanzada, atención al cliente y manejo de software de oficina (Word, Excel). Indispensable en toda empresa, municipalidad u oficina pública de Ayacucho.',
-    requisitos: [
-      'Secundaria completa (obligatorio)',
-      'Copia del Documento Nacional de Identidad (DNI)',
-      '2 fotografías tamaño carné (fondo blanco)',
-      'Tener entre 16 y 55 años de edad',
-    ],
-    turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
-  },
-
-};
+// Viene del módulo Especialidades del panel; el catálogo de abajo es solo respaldo.
+// Programas de contenido.v_programas (con turnos y requisitos de sus convocatorias).
+const CARRERAS_DATA = DATOS_SITIO.especialidades || {};
 
 
 /* ────────────────────────────────────────────────────────────────
@@ -734,21 +592,30 @@ const ModalCarreras = (() => {
     if (elDesc)     elDesc.textContent      = datos.descripcion;
 
     // ── Lista de requisitos ──
+    // (textContent: los textos vienen del panel y nunca se interpretan como HTML)
     if (elRequisitos) {
-      elRequisitos.innerHTML = datos.requisitos
-        .map(req => `<li>${req}</li>`)
-        .join('');
+      elRequisitos.closest('.modal__section').hidden = !datos.requisitos.length;
+      elRequisitos.replaceChildren(...datos.requisitos.map(req => {
+        const li = document.createElement('li');
+        li.textContent = req;
+        return li;
+      }));
     }
 
     // ── Chips de turnos ──
     if (elTurnos) {
-      elTurnos.innerHTML = datos.turnos
-        .map(turno => `<span class="turno-chip">🕐 ${turno}</span>`)
-        .join('');
+      elTurnos.closest('.modal__section').hidden = !datos.turnos.length;
+      elTurnos.replaceChildren(...datos.turnos.map(turno => {
+        const chip = document.createElement('span');
+        chip.className = 'turno-chip';
+        chip.textContent = `🕐 ${turno}`;
+        return chip;
+      }));
     }
 
     // ── Galería de fotos del taller ──
     if (elGaleria) {
+      document.getElementById('modal-fotos-section').hidden = true;
       elGaleria.replaceChildren(...FotosCarreras.galeria(idCarrera, datos.nombre));
     }
 
@@ -845,12 +712,12 @@ const ModalCarreras = (() => {
       if (btn) btn.addEventListener('click', cerrar);
     });
 
-    // Click en el CTA: abre la ficha de matrícula (otra pestaña) con la carrera ya elegida
+    // Click en el CTA: lleva al formulario de solicitud de información
+    // con el programa ya elegido (no hay preinscripción en línea).
     if (btnCta) {
       btnCta.addEventListener('click', () => {
-        btnCta.href = carreraActual
-          ? `matricula.html?carrera=${encodeURIComponent(carreraActual)}`
-          : 'matricula.html';
+        const select = document.getElementById('f-programa');
+        if (select && carreraActual) select.value = carreraActual;
         cerrar();
       });
     }
@@ -955,327 +822,67 @@ const AcordeonFAQ = (() => {
 })();
 
 
-/* ─── MÓDULO 10: FORMULARIO DE INSCRIPCIÓN ───────────────────── */
-const FormularioInscripcion = (() => {
-
-  // Referencias DOM
-  const form          = document.getElementById('inscripcion-form');
-  const formWrap      = document.getElementById('form-wrap');
-  const successBox    = document.getElementById('form-success');
-  const btnSubmit     = document.getElementById('btn-submit-form');
-  const btnNuevo      = document.getElementById('btn-nueva-solicitud');
-  const linkReintento = document.getElementById('success-reintentar');
-  const txtAreaMensaje = document.getElementById('f-mensaje');
-  const charCount     = document.getElementById('f-mensaje-count');
-
-  /* ── Utilidades de validación ──────────────────────────────── */
-
-  const esEmailValido = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  const esDniValido   = (v) => /^\d{8}$/.test(v);
-  const esTelValido   = (v) => /^[\d\s\-+()]{7,12}$/.test(v.trim());
-
-  /**
-   * Muestra error en un campo y aplica clase .form-group--error.
-   */
-  const mostrarError = (idGrupo, mensaje) => {
-    const grupo = document.getElementById(idGrupo);
-    const span  = grupo ? grupo.querySelector('.form-error') : null;
-    if (!grupo || !span) return;
-    grupo.classList.add('form-group--error');
-    grupo.classList.remove('form-group--valid');
-    span.textContent = mensaje;
-  };
-
-  /**
-   * Marca un campo como válido.
-   */
-  const mostrarValido = (idGrupo) => {
-    const grupo = document.getElementById(idGrupo);
-    const span  = grupo ? grupo.querySelector('.form-error') : null;
-    if (!grupo || !span) return;
-    grupo.classList.remove('form-group--error');
-    grupo.classList.add('form-group--valid');
-    span.textContent = '';
-  };
-
-  /**
-   * Limpia el estado de un grupo.
-   */
-  const limpiarEstado = (idGrupo) => {
-    const grupo = document.getElementById(idGrupo);
-    if (!grupo) return;
-    grupo.classList.remove('form-group--error', 'form-group--valid');
-    const span = grupo.querySelector('.form-error');
-    if (span) span.textContent = '';
-  };
-
-  /* ── Validación de todos los campos ───────────────────────── */
-
-  const validarFormulario = () => {
-    let valido = true;
-
-    // Nombre
-    const nombre = document.getElementById('f-nombre')?.value.trim() ?? '';
-    if (nombre.length < 3) {
-      mostrarError('fg-nombre', 'Ingresa tu nombre completo (mínimo 3 caracteres).');
-      valido = false;
-    } else {
-      mostrarValido('fg-nombre');
-    }
-
-    // DNI
-    const dni = document.getElementById('f-dni')?.value.trim() ?? '';
-    if (!esDniValido(dni)) {
-      mostrarError('fg-dni', 'El DNI debe tener exactamente 8 dígitos.');
-      valido = false;
-    } else {
-      mostrarValido('fg-dni');
-    }
-
-    // Teléfono
-    const tel = document.getElementById('f-telefono')?.value.trim() ?? '';
-    if (!esTelValido(tel)) {
-      mostrarError('fg-telefono', 'Ingresa un número de teléfono válido.');
-      valido = false;
-    } else {
-      mostrarValido('fg-telefono');
-    }
-
-    // Email (opcional pero si se escribe debe ser válido)
-    const email = document.getElementById('f-email')?.value.trim() ?? '';
-    if (email && !esEmailValido(email)) {
-      mostrarError('fg-email', 'Ingresa un correo electrónico válido.');
-      valido = false;
-    } else {
-      mostrarValido('fg-email');
-    }
-
-    // Carrera
-    const carrera = document.getElementById('f-carrera')?.value ?? '';
-    if (!carrera) {
-      mostrarError('fg-carrera', 'Selecciona la carrera de tu interés.');
-      valido = false;
-    } else {
-      mostrarValido('fg-carrera');
-    }
-
-    return valido;
-  };
-
-  /* ── Envío por WhatsApp ────────────────────────────────────── */
-  // Un sitio estático no tiene servidor que guarde los datos, así que la
-  // solicitud se arma como mensaje y se abre en WhatsApp de la secretaría.
-
-  const enviarPorWhatsApp = (nombreVal, carreraVal) => {
-    const val   = (id) => document.getElementById(id)?.value.trim() ?? '';
-    const turno = form.querySelector('input[name="turno"]:checked');
-    const turnoTxt = turno ? turno.nextElementSibling.textContent.replace(/^\S+\s/, '') : '';
-
-    const lineas = [
-      'Hola, quiero inscribirme en el CETPRO Joaquín López Antay.',
-      `Nombre: ${nombreVal}`,
-      `DNI: ${val('f-dni')}`,
-      `Celular: ${val('f-telefono')}`,
-      val('f-email') && `Correo: ${val('f-email')}`,
-      `Carrera: ${carreraVal}`,
-      turnoTxt && `Turno: ${turnoTxt}`,
-      val('f-mensaje') && `Mensaje: ${val('f-mensaje')}`,
-    ].filter(Boolean);
-
-    const url = enlaceWhatsApp(lineas.join('\n'));
-    window.open(url, '_blank', 'noopener');
-
-    // Mostrar confirmación con enlace de respaldo por si el navegador bloqueó la ventana
-    form.hidden = true;
-    if (successBox) {
-      successBox.hidden = false;
-      const elNombre  = document.getElementById('success-nombre');
-      const elCarrera = document.getElementById('success-carrera');
-      if (elNombre)  elNombre.textContent  = nombreVal;
-      if (elCarrera) elCarrera.textContent = carreraVal;
-      if (linkReintento) linkReintento.href = url;
-    }
-  };
-
-  /* ── Resetear formulario ───────────────────────────────────── */
-
-  const resetForm = () => {
-    form.reset();
-    form.hidden = false;
-    if (successBox) successBox.hidden = true;
-    // Limpiar estados de validación
-    ['fg-nombre','fg-dni','fg-telefono','fg-email','fg-carrera','fg-mensaje']
-      .forEach(limpiarEstado);
-    if (charCount) charCount.textContent = '0 / 400';
-  };
-
-  /* ── Inicialización ────────────────────────────────────────── */
-
-  const init = () => {
-    if (!form) return;
-
-    // ── Preseleccionar la carrera si llega en el enlace (matricula.html?carrera=panaderia) ──
-    const carreraURL = new URLSearchParams(location.search).get('carrera');
-    const selectCarrera = document.getElementById('f-carrera');
-    if (carreraURL && selectCarrera?.querySelector(`option[value="${CSS.escape(carreraURL)}"]`)) {
-      selectCarrera.value = carreraURL;
-    }
-
-    // ── Submit del formulario ──
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      // Correr validación
-      const esValido = validarFormulario();
-      if (!esValido) {
-        // Hacer scroll al primer campo con error
-        const primerError = form.querySelector('.form-group--error');
-        if (primerError) {
-          primerError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          primerError.querySelector('input, select, textarea')?.focus();
-        }
-        return;
-      }
-
-      // Obtener nombre y nombre de carrera para mensaje de éxito
-      const nombreVal  = document.getElementById('f-nombre')?.value.trim() ?? '';
-      const selectEl   = document.getElementById('f-carrera');
-      const carreraVal = selectEl?.options[selectEl.selectedIndex]?.text ?? '';
-
-      enviarPorWhatsApp(nombreVal, carreraVal);
-    });
-
-    // ── Validación en tiempo real (al salir de cada campo) ──
-    ['f-nombre','f-dni','f-telefono','f-email','f-carrera'].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener('blur', () => {
-        // Micro-validación individual en blur
-        const v = el.value.trim();
-        const idGrupo = el.closest('.form-group')?.id;
-        if (!idGrupo) return;
-
-        if (el.required && !v) {
-          mostrarError(idGrupo, 'Este campo es obligatorio.');
-        } else if (id === 'f-dni' && v && !esDniValido(v)) {
-          mostrarError(idGrupo, 'El DNI debe tener exactamente 8 dígitos.');
-        } else if (id === 'f-telefono' && v && !esTelValido(v)) {
-          mostrarError(idGrupo, 'Ingresa un número válido.');
-        } else if (id === 'f-email' && v && !esEmailValido(v)) {
-          mostrarError(idGrupo, 'Correo electrónico inválido.');
-        } else if (v) {
-          mostrarValido(idGrupo);
-        } else {
-          limpiarEstado(idGrupo);
-        }
-      });
-
-
-      // Limpiar error al empezar a escribir
-      el.addEventListener('input', () => {
-        const idGrupo = el.closest('.form-group')?.id;
-        if (idGrupo) limpiarEstado(idGrupo);
-      });
-    });
-
-    // ── Contador de caracteres del textarea ──
-    if (txtAreaMensaje && charCount) {
-      txtAreaMensaje.addEventListener('input', () => {
-        const len = txtAreaMensaje.value.length;
-        charCount.textContent = `${len} / 400`;
-      });
-    }
-
-    // ── Botón "Enviar otra solicitud" ──
-    if (btnNuevo) {
-      btnNuevo.addEventListener('click', resetForm);
-    }
-
-    // ── DNI: solo permitir dígitos ──
-    const dniInput = document.getElementById('f-dni');
-    if (dniInput) {
-      dniInput.addEventListener('input', () => {
-        dniInput.value = dniInput.value.replace(/\D/g, '').slice(0, 8);
-      });
-    }
-  };
-
-  return { init };
-
-})();
-
-
-
 /* ════════════════════════════════════════════════════════════════
    PASO 4: HERO, FOTOS DE CARRERAS Y REDES SOCIALES
    ════════════════════════════════════════════════════════════════ */
 
-/* ─── MÓDULO 11: RETABLO DEL HERO ────────────────────────────── */
-// Cada escena del retablo abre la ficha ("Ver Detalles") de su carrera.
-const Retablo = (() => {
-
-  const init = () => {
-    const retablo = document.getElementById('retablo');
-    if (!retablo) return;
-    retablo.addEventListener('click', (evento) => {
-      const zona = evento.target.closest('.retablo__zona');
-      if (zona) ModalCarreras.abrir(zona.dataset.carrera, zona);
-    });
-  };
-
-  return { init };
-
-})();
-
-
 /* ─── MÓDULO 12: FOTOS DE LAS CARRERAS ───────────────────────── */
-// Busca las fotos en CONFIG.rutaFotos. Si una foto todavía no existe,
-// muestra un recuadro "Foto próximamente" en su lugar.
+// Las fotos salen del panel: la imagen de cada especialidad y las fotos
+// de la Galería asociadas a esa carrera. La tarjeta ya llega con su foto
+// desde el servidor. Si una imagen falla, su contenedor desaparece.
 const FotosCarreras = (() => {
 
-  const PLACEHOLDER = `
-    <span class="foto__vacia" aria-hidden="true">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>
-      </svg>
-      Foto próximamente
-    </span>`;
-
-  /**
-   * Crea un <figure> con la foto; si no carga, deja visible el recuadro vacío.
-   */
   const crearFoto = (src, alt, clase) => {
     const fig = document.createElement('figure');
     fig.className = `foto ${clase}`;
-    fig.innerHTML = PLACEHOLDER;
-
+    fig.hidden = true;
     const img = document.createElement('img');
-    img.alt      = alt;
-    img.loading  = 'lazy';
+    img.alt = alt;
+    // eager: una imagen lazy dentro de un contenedor oculto nunca carga
+    img.loading = 'eager';
     img.decoding = 'async';
-    img.addEventListener('error', () => img.remove());
+    img.addEventListener('load', () => {
+      fig.hidden = false;
+      const section = fig.closest('section[hidden], #modal-fotos-section');
+      if (section) section.hidden = false;
+    });
+    img.addEventListener('error', () => fig.remove());
     img.src = src;
-    fig.prepend(img);
+    fig.append(img);
     return fig;
   };
 
-  const ruta = (id, n) => `${CONFIG.rutaFotos}${id}-${n}.jpg`;
+  /** Fotos de una carrera: su imagen principal + las de la galería. */
+  const fotosDe = (id) => {
+    const lista = [];
+    const principal = CARRERAS_DATA[id]?.imagen;
+    if (principal) lista.push({ src: principal, titulo: '' });
+    DATOS_SITIO.galeria.filter(g => g.carrera === id).forEach(g => lista.push(g));
+    return lista.slice(0, 6);
+  };
 
   /** Fotos para la galería del modal. */
   const galeria = (id, nombre) =>
-    Array.from({ length: CONFIG.fotosPorCarrera }, (_, i) =>
-      crearFoto(ruta(id, i + 1), `Taller de ${nombre}, foto ${i + 1}`, 'foto--galeria'));
+    fotosDe(id).map((f, i) => crearFoto(f.src, f.titulo || `Taller de ${nombre}, foto ${i + 1}`, 'foto--galeria'));
 
-  /** Coloca la foto principal en la parte superior de cada tarjeta. */
-  const init = () => {
-    document.querySelectorAll('.card[data-carrera]').forEach(card => {
-      const id     = card.getAttribute('data-carrera');
-      const nombre = CARRERAS_DATA[id]?.nombre ?? '';
-      card.prepend(crearFoto(ruta(id, 1), `Estudiantes en el taller de ${nombre}`, 'card__foto'));
+  /** Mural "Así se vive en nuestros talleres": últimas fotos de la galería. */
+  const mural = (contenedor) => {
+    DATOS_SITIO.galeria.slice(0, 9).forEach(g => {
+      const nombre = CARRERAS_DATA[g.carrera]?.nombre || '';
+      const fig = crearFoto(g.src, g.titulo || `Taller de ${nombre}`.trim(), 'foto--mural');
+      const pie = g.titulo || nombre;
+      if (pie) {
+        const caption = document.createElement('figcaption');
+        caption.textContent = pie;
+        fig.append(caption);
+      }
+      contenedor.append(fig);
     });
   };
 
-  return { init, galeria };
+  const init = () => {};
+
+  return { init, galeria, mural };
 
 })();
 
@@ -1293,7 +900,7 @@ const Redes = (() => {
 
   const cargarFacebook = () => {
     const cont = document.getElementById('fb-embed');
-    if (!cont) return;
+    if (!cont || !CONFIG.facebook) return;
     // El plugin de Facebook acepta anchos de 180 a 500 px
     const ancho = Math.round(Math.min(500, Math.max(180, cont.clientWidth)));
     const alto  = Math.max(300, cont.clientHeight || 420);
@@ -1308,6 +915,7 @@ const Redes = (() => {
   const cargarYouTube = () => {
     const cont = document.getElementById('yt-embed');
     if (!cont || !CONFIG.youtubeVideo) return;
+    cont.hidden = false;
     cont.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtubeVideo)}"
       title="Video destacado del CETPRO" loading="lazy" allowfullscreen
       allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
@@ -1317,6 +925,7 @@ const Redes = (() => {
     document.querySelectorAll('[data-red]').forEach(a => {
       const url = enlaces[a.getAttribute('data-red')];
       if (url) a.href = url;
+      else (a.closest('[data-red-contenedor]') || a).hidden = true;
     });
 
     const seccion = document.getElementById('redes');
@@ -1337,3 +946,60 @@ const Redes = (() => {
   return { init };
 
 })();
+
+
+// Mejora progresiva: los valores finales son legibles sin animación.
+document.addEventListener('DOMContentLoaded', () => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const counters = document.querySelectorAll('[data-counter]');
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        const el = entry.target;
+        const target = Number(el.dataset.counter);
+        const start = performance.now();
+        const frame = now => {
+          const progress = reduced.matches ? 1 : Math.min((now - start) / 1000, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3))) + el.dataset.suffix;
+          if (progress < 1) requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(el => observer.observe(el));
+  }
+
+  const grid = document.getElementById('talleres-grid');
+  if (grid) FotosCarreras.mural(grid);
+
+  const testimonios = document.getElementById('testimonios-grid');
+  if (testimonios) CONFIG.testimonios.forEach(item => {
+    if (!item.nombre || !item.texto || !item.foto || !item.carrera) return;
+    const card = document.createElement('figure');
+    card.className = 'testimonio';
+    card.hidden = true;
+    const photo = document.createElement('img');
+    photo.alt = item.nombre;
+    photo.loading = 'eager';
+    photo.width = 64;
+    photo.height = 64;
+    photo.addEventListener('load', () => {
+      card.hidden = false;
+      document.getElementById('egresados').hidden = false;
+    });
+    photo.addEventListener('error', () => card.remove());
+    photo.src = item.foto;
+    const quote = document.createElement('blockquote');
+    quote.textContent = item.texto;
+    const caption = document.createElement('figcaption');
+    const name = document.createElement('strong');
+    name.textContent = item.nombre;
+    const career = document.createElement('span');
+    career.textContent = item.carrera;
+    caption.append(name, career);
+    card.append(photo, quote, caption);
+    testimonios.append(card);
+  });
+});

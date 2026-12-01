@@ -1,0 +1,65 @@
+[
+  {
+    "uid": "00000000-0000-4000-8000-000000000001",
+    "nombre": "Servicio Básico Gastronómico",
+    "duracion_anios": 1,
+    "descripcion_corta": "Prepara platillos, maneja cocina profesional y brinda atención de calidad en restaurantes y servicios alimentarios.",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000002",
+    "nombre": "Panadería",
+    "duracion_anios": 1,
+    "descripcion_corta": "Domina técnicas de panadería artesanal, pastelería básica y producción de panes tradicionales ayacuchanos y modernos.",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000003",
+    "nombre": "Cuidado del Adulto Mayor",
+    "duracion_anios": 1,
+    "descripcion_corta": "Brinda cuidados básicos de salud, asistencia personal y actividades de bienestar para el adulto mayor con calidez y profesionalismo.",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000004",
+    "nombre": "Mantenimiento de Casas",
+    "duracion_anios": 1,
+    "descripcion_corta": "Aprende plomería básica, instalaciones eléctricas domiciliarias, pintura y carpintería para el mantenimiento del hogar.",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000005",
+    "nombre": "Estilismo",
+    "duracion_anios": 2,
+    "descripcion_corta": "Corte, peinado, coloración y tratamientos capilares profesionales para damas y caballeros. ¡Crea tu propio negocio!",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000006",
+    "nombre": "Mantenimiento Electrónico",
+    "duracion_anios": 2,
+    "descripcion_corta": "Repara equipos electrónicos, celulares y electrodomésticos. Alta demanda laboral en Ayacucho y todo el Perú.",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000007",
+    "nombre": "Confección de Prendas",
+    "duracion_anios": 2,
+    "descripcion_corta": "Diseña, corta y confecciona prendas de vestir con máquinas industriales. Emprende tu taller o trabaja en la industria textil.",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000008",
+    "nombre": "Soporte Técnico",
+    "duracion_anios": 2,
+    "descripcion_corta": "Mantenimiento de PCs, instalación de software, redes básicas y soporte a usuarios. Carrera con alta empleabilidad.",
+    "imagen_clave": null
+  },
+  {
+    "uid": "00000000-0000-4000-8000-000000000009",
+    "nombre": "Apoyo Administrativo",
+    "duracion_anios": 2,
+    "descripcion_corta": "Contabilidad básica, gestión documental, digitación y atención al cliente. Indispensable en toda empresa u oficina pública.",
+    "imagen_clave": null
+  }
+]

@@ -1,8 +1,8 @@
-# Configuración local de Claude Code
+node_modules/
+.env
+*.crt
+*.pem
 .claude/
-
-# Versiones anteriores del sitio (solo en esta PC)
-respaldo/
-
-# Respaldos locales antes de cambios de diseño
-_respaldo*/
+database/*.sqlite*
+public/uploads/*/*
+!public/uploads/*/.gitkeep

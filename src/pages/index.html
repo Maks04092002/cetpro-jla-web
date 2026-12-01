@@ -36,14 +36,16 @@
     rel="stylesheet" />
 
   <!-- ── Hoja de Estilos Principal ─────────────────────────── -->
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="/styles/styles.css?v=11" />
+  <link rel="stylesheet" href="/styles/sitio-dinamico.css?v=20" />
   <meta name="theme-color" content="#5BC0EB" />
 
   <!-- ── Favicon SVG inline (sin archivo externo) ─────────── -->
-  <link rel="icon" href="img/logo.jpg" type="image/jpeg" />
+  <link rel="icon" href="/img/logo.jpg" type="image/jpeg" />
 </head>
 
 <body>
+  {{{aviso_demo}}}
 
   <!-- Íconos reutilizables (WhatsApp, Facebook, YouTube) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -61,7 +63,7 @@
       <!-- ── Logo + Identidad Institucional ──────────────────── -->
       <a href="#inicio" class="header__brand" aria-label="Ir al inicio — CETPRO Joaquín López Antay">
         <span class="header__brand-icon" aria-hidden="true">
-          <img src="img/logo.jpg" alt="" width="48" height="48" />
+          <img src="/img/logo.jpg" alt="" width="48" height="48" />
         </span>
         <!-- Nombre institucional -->
         <span class="header__brand-text">
@@ -91,9 +93,9 @@
         </ul>
 
         <!-- ── CTA Principal: Matrícula Gratuita ─────────────── -->
-        <a href="matricula.html" target="_blank" rel="noopener" class="btn btn--cta" id="btn-matricula" aria-label="Inscríbete gratis">
+        <a href="#consulta" class="btn btn--cta" id="btn-matricula">
           <span class="btn__icon" aria-hidden="true">✦</span>
-          Matrícula Gratuita
+          Solicita información
         </a>
       </nav>
 
@@ -123,71 +125,42 @@
   <main id="main-content" role="main">
 
     <!-- ============================================================
-         HERO: retablo ayacuchano con las 9 carreras (escenas clicables)
+         HERO: retablo ayacuchano con las 9 carreras (imagen fija)
          ============================================================ -->
     <section id="inicio" class="section section--hero" aria-labelledby="hero-title">
       <div class="section__container hero__grid">
         <div class="hero__texto">
-          <span class="section__eyebrow">✦ Educación técnica pública · Ayacucho</span>
+          <span class="section__eyebrow">{{inicio_eyebrow}}</span>
           <h1 id="hero-title" class="hero__title">
-            Aprende un oficio y <span class="section__title-highlight">construye tu futuro</span>
+            {{inicio_titulo}} <span class="section__title-highlight">{{inicio_titulo_destacado}}</span>
           </h1>
           <p class="hero__lead">
-            Formación técnico-productiva gratuita con la tradición del maestro
-            Joaquín López Antay: arte, técnica y progreso para nuestra región.
+            {{inicio_lead}}
           </p>
           <div class="hero__acciones">
-            <a href="#carreras" class="btn btn--ghost">Ver carreras</a>
+            <a href="#carreras" class="btn btn--ghost">{{inicio_boton}}</a>
           </div>
           <ul class="hero__datos">
-            <li><strong>9</strong> carreras técnicas</li>
-            <li><strong>2</strong> ciclos de estudio</li>
-            <li><strong>100%</strong> gratuito</li>
+            <li><strong data-counter="{{total_carreras}}" data-suffix="">{{total_carreras}}</strong> carreras técnicas</li>
+            <li><strong data-counter="{{total_ciclos}}" data-suffix="">{{total_ciclos}}</strong> ciclos de estudio</li>
+            <li><strong data-counter="100" data-suffix="%">100%</strong> gratuito</li>
           </ul>
         </div>
 
-        <!-- Retablo ayacuchano artesanal con las 9 carreras.
-             Cada compartimento es una zona clicable que abre la ficha de su carrera. -->
+        <!-- Imagen fija del retablo ayacuchano artesanal con las 9 carreras. -->
         <figure class="retablo" id="retablo">
           <picture>
-            <source srcset="img/retablo-carreras.webp" type="image/webp">
-            <img class="retablo__foto" src="img/retablo-carreras.jpg" width="1200" height="926"
+            <source srcset="/img/retablo-carreras.webp" type="image/webp">
+            <img class="retablo__foto" src="/img/retablo-carreras.jpg" width="1200" height="926"
               alt="Retablo ayacuchano artesanal abierto, con puertas y copete pintados con flores tradicionales. En su interior, figuras de arcilla representan las nueve carreras: Servicio Básico Gastronómico, Panadería y Estilismo en el nivel superior; Mantenimiento de Casas, Mantenimiento Electrónico, Confección de Prendas, Cuidado del Adulto Mayor, Soporte Técnico y Apoyo Administrativo en el inferior."
               fetchpriority="high" decoding="async">
           </picture>
-          <div class="retablo__zonas">
-            <button class="retablo__zona" type="button" data-carrera="gastronomia"
-              style="left:19.2%;top:21.4%;width:22.3%;height:30.5%"
-              aria-label="Ver detalles de Servicio Básico Gastronómico"><span class="retablo__tip">Servicio Básico Gastronómico</span></button>
-            <button class="retablo__zona" type="button" data-carrera="panaderia"
-              style="left:41.4%;top:21.4%;width:19.7%;height:30.5%"
-              aria-label="Ver detalles de Panadería"><span class="retablo__tip">Panadería</span></button>
-            <button class="retablo__zona" type="button" data-carrera="estilismo"
-              style="left:61.1%;top:21.4%;width:19.7%;height:30.5%"
-              aria-label="Ver detalles de Estilismo"><span class="retablo__tip">Estilismo</span></button>
-            <button class="retablo__zona" type="button" data-carrera="casas"
-              style="left:19.4%;top:53.6%;width:13.5%;height:33.2%"
-              aria-label="Ver detalles de Mantenimiento de Casas"><span class="retablo__tip">Mantenimiento de Casas</span></button>
-            <button class="retablo__zona" type="button" data-carrera="electronico"
-              style="left:32.9%;top:53.6%;width:10.4%;height:33.2%"
-              aria-label="Ver detalles de Mantenimiento Electrónico"><span class="retablo__tip">Mantenimiento Electrónico</span></button>
-            <button class="retablo__zona" type="button" data-carrera="confeccion"
-              style="left:43.7%;top:53.6%;width:12.4%;height:33.2%"
-              aria-label="Ver detalles de Confección de Prendas"><span class="retablo__tip">Confección de Prendas</span></button>
-            <button class="retablo__zona" type="button" data-carrera="adultomayor"
-              style="left:57.2%;top:53.6%;width:5.7%;height:33.2%"
-              aria-label="Ver detalles de Cuidado del Adulto Mayor"><span class="retablo__tip">Cuidado del Adulto Mayor</span></button>
-            <button class="retablo__zona" type="button" data-carrera="soporte"
-              style="left:62.9%;top:53.6%;width:6.2%;height:33.2%"
-              aria-label="Ver detalles de Soporte Técnico"><span class="retablo__tip">Soporte Técnico</span></button>
-            <button class="retablo__zona" type="button" data-carrera="administrativo"
-              style="left:69.1%;top:53.6%;width:11.6%;height:33.2%"
-              aria-label="Ver detalles de Apoyo Administrativo"><span class="retablo__tip">Apoyo Administrativo</span></button>
-          </div>
-          <figcaption class="retablo__pie">Toca una escena del retablo para conocer la carrera</figcaption>
         </figure>
       </div>
     </section>
+
+    <!-- Imágenes de inicio publicadas por el administrador de contenidos (contenido.v_imagenes_inicio) -->
+    {{{carrusel}}}
 
     <!-- ============================================================
          COMPONENTE 2: SECCIÓN PROGRAMAS DE ESTUDIO / CARRERAS 2026
@@ -214,7 +187,7 @@
             role="tab" aria-selected="true" id="tab-todos">
             <span class="tab__icon" aria-hidden="true">◈</span>
             Todos los Programas
-            <span class="tab__count" id="count-todos">9</span>
+            <span class="tab__count" id="count-todos">{{total_carreras}}</span>
           </button>
 
           <button class="tab" data-filter="auxiliar"
@@ -235,304 +208,13 @@
 
         <!-- ── Indicador de resultados ─────────────────────────── -->
         <p class="carreras-results" id="carreras-results" aria-live="polite">
-          Mostrando <strong id="visible-count">9</strong> programas disponibles
+          Mostrando <strong id="visible-count">{{total_carreras}}</strong> programas disponibles
         </p>
 
         <!-- ── Cuadrícula de Tarjetas ─────────────────────────────── -->
         <div class="carreras-grid" id="carreras-grid" role="region" aria-label="Programas disponibles">
-
-          <!-- ════════════════════════════════════════
-               CICLO AUXILIAR TÉCNICO — 4 programas
-               ════════════════════════════════════════ -->
-
-          <!-- Card 1: Servicio Básico Gastronómico -->
-          <article class="card" data-category="auxiliar" data-carrera="gastronomia"
-            style="--card-color:#B84E0C; --card-soft:rgba(184,78,12,0.10);"
-            aria-label="Programa: Servicio Básico Gastronómico">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M12 8v14a10 10 0 0020 0V8" stroke="#B84E0C" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="22" y1="8" x2="22" y2="26" stroke="#B84E0C" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="32" y1="8" x2="32" y2="40" stroke="#B84E0C" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="8" y1="40" x2="40" y2="40" stroke="#B84E0C" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo">1 Año</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Servicio Básico Gastronómico</h3>
-              <p class="card__desc">Prepara platillos, maneja cocina profesional y brinda atención de calidad en restaurantes y servicios alimentarios.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag">Auxiliar Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="gastronomia"
-                aria-label="Ver detalles de Servicio Básico Gastronómico" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- Card 2: Panadería -->
-          <article class="card" data-category="auxiliar" data-carrera="panaderia"
-            style="--card-color:#9A6A00; --card-soft:rgba(154,106,0,0.10);"
-            aria-label="Programa: Panadería">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <ellipse cx="24" cy="28" rx="16" ry="10" stroke="#9A6A00" stroke-width="2.5"/>
-                  <path d="M8 28 Q24 10 40 28" stroke="#9A6A00" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                  <path d="M16 24 Q24 18 32 24" stroke="#9A6A00" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
-                  <circle cx="24" cy="20" r="3" fill="#9A6A00" opacity="0.4"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo">1 Año</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Panadería</h3>
-              <p class="card__desc">Domina técnicas de panadería artesanal, pastelería básica y producción de panes tradicionales ayacuchanos y modernos.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag">Auxiliar Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="panaderia"
-                aria-label="Ver detalles de Panadería" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- Card 3: Cuidado del Adulto Mayor -->
-          <article class="card" data-category="auxiliar" data-carrera="adultomayor"
-            style="--card-color:#C0262D; --card-soft:rgba(192,38,45,0.10);"
-            aria-label="Programa: Cuidado del Adulto Mayor">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <circle cx="24" cy="13" r="7" stroke="#C0262D" stroke-width="2.5"/>
-                  <path d="M10 40c0-7.73 6.27-14 14-14s14 6.27 14 14" stroke="#C0262D" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M24 30 l-4 4 6 6 8-10" stroke="#C0262D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo">1 Año</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Cuidado del Adulto Mayor</h3>
-              <p class="card__desc">Brinda cuidados básicos de salud, asistencia personal y actividades de bienestar para el adulto mayor con calidez y profesionalismo.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag">Auxiliar Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="adultomayor"
-                aria-label="Ver detalles de Cuidado del Adulto Mayor" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- Card 4: Mantenimiento de Casas -->
-          <article class="card" data-category="auxiliar" data-carrera="casas"
-            style="--card-color:#0A6C9E; --card-soft:rgba(10,108,158,0.10);"
-            aria-label="Programa: Mantenimiento de Casas">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M6 22L24 6l18 16" stroke="#0A6C9E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <rect x="14" y="22" width="20" height="18" rx="2" stroke="#0A6C9E" stroke-width="2.5"/>
-                  <path d="M32 32 l6-6 m0 6 l-6-6" stroke="#0A6C9E" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="32" cy="29" r="5" stroke="#0A6C9E" stroke-width="2" opacity="0.7"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo">1 Año</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Mantenimiento de Casas</h3>
-              <p class="card__desc">Aprende plomería básica, instalaciones eléctricas domiciliarias, pintura y carpintería para el mantenimiento del hogar.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag">Auxiliar Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="casas"
-                aria-label="Ver detalles de Mantenimiento de Casas" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- ════════════════════════════════════════
-               CICLO TÉCNICO — 5 programas
-               ════════════════════════════════════════ -->
-
-          <!-- Card 5: Estilismo -->
-          <article class="card" data-category="tecnico" data-carrera="estilismo"
-            style="--card-color:#1A7F26; --card-soft:rgba(26,127,38,0.10);"
-            aria-label="Programa: Estilismo">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <circle cx="17" cy="17" r="7" stroke="#1A7F26" stroke-width="2.5"/>
-                  <circle cx="31" cy="17" r="7" stroke="#1A7F26" stroke-width="2.5"/>
-                  <line x1="24" y1="17" x2="24" y2="42" stroke="#1A7F26" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="17" y1="24" x2="31" y2="24" stroke="#1A7F26" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo badge--ciclo-tecnico">2 Años</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Estilismo</h3>
-              <p class="card__desc">Corte, peinado, coloración y tratamientos capilares profesionales para damas y caballeros. ¡Crea tu propio negocio!</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag card__ciclo-tag--tecnico">Ciclo Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="estilismo"
-                aria-label="Ver detalles de Estilismo" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- Card 6: Mantenimiento Electrónico -->
-          <article class="card" data-category="tecnico" data-carrera="electronico"
-            style="--card-color:#0A5F8C; --card-soft:rgba(10,95,140,0.10);"
-            aria-label="Programa: Mantenimiento Electrónico">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="8" y="16" width="32" height="20" rx="3" stroke="#0A5F8C" stroke-width="2.5"/>
-                  <line x1="18" y1="36" x2="16" y2="42" stroke="#0A5F8C" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="30" y1="36" x2="32" y2="42" stroke="#0A5F8C" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="12" y1="42" x2="36" y2="42" stroke="#0A5F8C" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M20 22 l3 3 6-7" stroke="#0A5F8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="36" cy="10" r="4" fill="#0A5F8C" opacity="0.3" stroke="#0A5F8C" stroke-width="2"/>
-                  <line x1="36" y1="6" x2="36" y2="4" stroke="#0A5F8C" stroke-width="1.5" stroke-linecap="round"/>
-                  <line x1="39" y1="7" x2="41" y2="5" stroke="#0A5F8C" stroke-width="1.5" stroke-linecap="round"/>
-                  <line x1="40" y1="10" x2="42" y2="10" stroke="#0A5F8C" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo badge--ciclo-tecnico">2 Años</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Mantenimiento Electrónico</h3>
-              <p class="card__desc">Repara equipos electrónicos, celulares y electrodomésticos. Alta demanda laboral en Ayacucho y todo el Perú.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag card__ciclo-tag--tecnico">Ciclo Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="electronico"
-                aria-label="Ver detalles de Mantenimiento Electrónico" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- Card 7: Confección de Prendas -->
-          <article class="card" data-category="tecnico" data-carrera="confeccion"
-            style="--card-color:#B84E0C; --card-soft:rgba(184,78,12,0.10);"
-            aria-label="Programa: Confección de Prendas">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M16 8 L10 20 L18 20 L18 40 L30 40 L30 20 L38 20 L32 8" stroke="#B84E0C" stroke-width="2.5" stroke-linejoin="round"/>
-                  <line x1="16" y1="8" x2="32" y2="8" stroke="#B84E0C" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M22 14 Q24 12 26 14" stroke="#B84E0C" stroke-width="2" stroke-linecap="round" fill="none"/>
-                  <circle cx="24" cy="14" r="2" fill="#B84E0C" opacity="0.5"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo badge--ciclo-tecnico">2 Años</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Confección de Prendas</h3>
-              <p class="card__desc">Diseña, corta y confecciona prendas de vestir con máquinas industriales. Emprende tu taller o trabaja en la industria textil.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag card__ciclo-tag--tecnico">Ciclo Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="confeccion"
-                aria-label="Ver detalles de Confección de Prendas" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- Card 8: Soporte Técnico -->
-          <article class="card" data-category="tecnico" data-carrera="soporte"
-            style="--card-color:#0A6C9E; --card-soft:rgba(10,108,158,0.10);"
-            aria-label="Programa: Soporte Técnico">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="6" y="10" width="36" height="24" rx="3" stroke="#0A6C9E" stroke-width="2.5"/>
-                  <line x1="16" y1="38" x2="32" y2="38" stroke="#0A6C9E" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="24" y1="34" x2="24" y2="38" stroke="#0A6C9E" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M18 22 h4 l2-5 3 10 2-5 h5" stroke="#0A6C9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo badge--ciclo-tecnico">2 Años</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Soporte Técnico</h3>
-              <p class="card__desc">Mantenimiento de PCs, instalación de software, redes básicas y soporte a usuarios. Carrera con alta empleabilidad.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag card__ciclo-tag--tecnico">Ciclo Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="soporte"
-                aria-label="Ver detalles de Soporte Técnico" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
-
-          <!-- Card 9: Apoyo Administrativo -->
-          <article class="card" data-category="tecnico" data-carrera="administrativo"
-            style="--card-color:#1A7F26; --card-soft:rgba(26,127,38,0.10);"
-            aria-label="Programa: Apoyo Administrativo">
-            <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color)">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="10" y="6" width="28" height="36" rx="3" stroke="#1A7F26" stroke-width="2.5"/>
-                  <line x1="16" y1="16" x2="32" y2="16" stroke="#1A7F26" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="16" y1="22" x2="32" y2="22" stroke="#1A7F26" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="16" y1="28" x2="26" y2="28" stroke="#1A7F26" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="34" cy="36" r="6" fill="white" stroke="#1A7F26" stroke-width="2"/>
-                  <path d="M31 36 l2 2 4-4" stroke="#1A7F26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="card__badges">
-                <span class="badge badge--ciclo badge--ciclo-tecnico">2 Años</span>
-              </div>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Apoyo Administrativo</h3>
-              <p class="card__desc">Contabilidad básica, gestión documental, digitación y atención al cliente. Indispensable en toda empresa u oficina pública.</p>
-            </div>
-            <div class="card__footer">
-              <span class="card__ciclo-tag card__ciclo-tag--tecnico">Ciclo Técnico</span>
-              <button class="btn card__btn-detalle" data-carrera="administrativo"
-                aria-label="Ver detalles de Apoyo Administrativo" type="button">
-                Ver Detalles →
-              </button>
-            </div>
-            <div class="card__glow" aria-hidden="true"></div>
-          </article>
+          <!-- Programas visibles en la web (contenido.v_programas) -->
+          {{{tarjetas}}}
 
         </div><!-- /.carreras-grid -->
 
@@ -544,6 +226,9 @@
 
       </div><!-- /.section__container -->
     </section><!-- /#carreras -->
+
+    <!-- Convocatorias confirmadas por un Directivo (contenido.v_convocatorias) -->
+    {{{convocatorias}}}
 
     <!-- ============================================================
          MODAL DINÁMICO: Detalle de Carrera
@@ -580,7 +265,7 @@
         <div class="modal__body">
           <p class="modal__descripcion" id="modal-descripcion"></p>
 
-          <div class="modal__section">
+          <div class="modal__section" id="modal-fotos-section" hidden>
             <h4 class="modal__section-title">
               <span aria-hidden="true">📷</span> Galería del Taller
             </h4>
@@ -589,14 +274,14 @@
 
           <div class="modal__section">
             <h4 class="modal__section-title">
-              <span aria-hidden="true">📋</span> Requisitos de Ingreso
+              <span aria-hidden="true">📋</span> Requisitos (convocatoria vigente)
             </h4>
             <ul class="modal__lista" id="modal-requisitos" role="list"></ul>
           </div>
 
           <div class="modal__section">
             <h4 class="modal__section-title">
-              <span aria-hidden="true">🕐</span> Turnos Disponibles
+              <span aria-hidden="true">🕐</span> Turnos con convocatoria vigente
             </h4>
             <div class="modal__turnos" id="modal-turnos"></div>
           </div>
@@ -610,10 +295,9 @@
 
         <!-- Pie del modal -->
         <div class="modal__footer">
-          <a href="matricula.html" target="_blank" rel="noopener" class="btn btn--cta btn--cta-modal" id="modal-cta-btn"
-            aria-label="Abrir la ficha de matrícula en una pestaña nueva">
+          <a href="#consulta" class="btn btn--cta btn--cta-modal" id="modal-cta-btn">
             <span class="btn__icon" aria-hidden="true">✦</span>
-            ¡Inscríbete Ahora!
+            Solicitar información
           </a>
           <button class="btn btn--ghost" type="button" id="modal-cerrar-ghost-btn">
             Cerrar
@@ -626,6 +310,24 @@
     <!-- ============================================================
          COMPONENTE 3: REQUISITOS E INSCRIPCIÓN
          ============================================================ -->
+    <!-- Se muestran solo al incorporar fotografías y testimonios reales en CONFIG. -->
+    <section id="talleres" class="section" aria-labelledby="talleres-title" hidden>
+      <div class="section__container">
+        <div class="section__header"><span class="section__eyebrow">✦ Aprende haciendo</span>
+          <h2 id="talleres-title" class="section__title">Así se vive en <span class="section__title-highlight">nuestros talleres</span></h2>
+        </div>
+        <div class="talleres-grid" id="talleres-grid"></div>
+      </div>
+    </section>
+    <section id="egresados" class="section" aria-labelledby="egresados-title" hidden>
+      <div class="section__container">
+        <div class="section__header"><span class="section__eyebrow">✦ Historias de nuestra comunidad</span>
+          <h2 id="egresados-title" class="section__title">Egresados que <span class="section__title-highlight">transforman Ayacucho</span></h2>
+        </div>
+        <div class="testimonios-grid" id="testimonios-grid"></div>
+      </div>
+    </section>
+
     <section id="requisitos" class="section inscripcion-section" aria-labelledby="requisitos-title">
       <div class="section__container">
 
@@ -640,6 +342,12 @@
             Sin costos, sin barreras.
           </p>
         </div>
+
+        <ol class="matricula-timeline" aria-label="Cómo matricularte">
+          <li><a href="#carreras"><span class="matricula-timeline__numero" aria-hidden="true">1</span><span><strong>Elige tu carrera</strong><small>Explora los {{total_carreras}} programas y encuentra tu vocación.</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="#consulta"><span class="matricula-timeline__numero" aria-hidden="true">2</span><span><strong>Déjanos tu solicitud</strong><small>Secretaría te responde; la matrícula es presencial.</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="#contacto"><span class="matricula-timeline__numero" aria-hidden="true">3</span><span><strong>Inicia tus clases gratis</strong><small>Confirma tu inscripción y horario con secretaría.</small></span><span aria-hidden="true">↗</span></a></li>
+        </ol>
 
         <!-- ── Layout de dos columnas (acordeón + formulario) ── -->
         <div class="inscripcion-layout inscripcion-layout--solo">
@@ -816,8 +524,11 @@
 
     <!-- ============================================================
          COMPONENTE 4: NOVEDADES — Facebook (publicaciones) y YouTube (videos)
-         Los enlaces se configuran en js/main.js (bloque CONFIGURACIÓN)
+         Los enlaces salen de contenido.v_enlaces (se ocultan si no hay)
          ============================================================ -->
+    <!-- Últimas noticias publicadas (contenido.v_noticias) -->
+    {{{noticias}}}
+
     <section id="redes" class="section redes-section" aria-labelledby="redes-title">
       <div class="section__container">
 
@@ -834,7 +545,7 @@
         <div class="redes-grid">
 
           <!-- Facebook: publicaciones recientes -->
-          <article class="red-card red-card--fb">
+          <article class="red-card red-card--fb" data-red-contenedor>
             <header class="red-card__header">
               <span class="red-card__logo" aria-hidden="true"><svg><use href="#i-fb"/></svg></span>
               <div>
@@ -852,7 +563,7 @@
           </article>
 
           <!-- YouTube: video destacado -->
-          <article class="red-card red-card--yt">
+          <article class="red-card red-card--yt" data-red-contenedor>
             <header class="red-card__header">
               <span class="red-card__logo" aria-hidden="true"><svg><use href="#i-yt"/></svg></span>
               <div>
@@ -860,9 +571,9 @@
                 <p class="red-card__sub">Videos de talleres y ferias</p>
               </div>
             </header>
-            <div class="red-card__media red-card__media--video" id="yt-embed">
+            <div class="red-card__media red-card__media--video" id="yt-embed" hidden>
               <!-- JS inserta aquí el video destacado -->
-              <p class="red-card__placeholder">Pronto publicaremos aquí nuestro video destacado.</p>
+              
             </div>
             <a class="red-card__btn" data-red="youtube" href="https://www.youtube.com/channel/UCECSHifrlczh9HVelccs7hQ" target="_blank" rel="noopener noreferrer">
               Ver todos los videos →
@@ -887,83 +598,75 @@
           <p class="section__subtitle">Visítanos o comunícate por cualquiera de estos medios.</p>
         </div>
 
+        <!-- Contactos vigentes (contenido.v_contactos): se muestran como texto -->
         <div class="contacto-grid">
-
-          <!-- Tarjeta: Dirección -->
-          <div class="contacto-card" aria-label="Dirección física">
-            <div class="contacto-card__icon" style="--c-accent:#B84E0C; --c-soft:rgba(184,78,12,0.10)">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <path d="M14 2C9.58 2 6 5.58 6 10c0 6.63 8 16 8 16s8-9.37 8-16c0-4.42-3.58-8-8-8z" stroke="#B84E0C" stroke-width="1.8" fill="rgba(184,78,12,0.08)"/>
-                <circle cx="14" cy="10" r="3" stroke="#B84E0C" stroke-width="1.8"/>
-              </svg>
-            </div>
-            <h3 class="contacto-card__title">Dirección</h3>
-            <p class="contacto-card__info">
-              Jr. Bellido N.° 771<br />
-              Ayacucho, Huamanga<br />
-              Ayacucho — Perú
-            </p>
-            <a href="https://maps.app.goo.gl/Ar9msovMqRNFHvnj9"
-              class="contacto-card__link" target="_blank" rel="noopener noreferrer"
-              aria-label="Ver en Google Maps">
-              Ver en el mapa →
-            </a>
-          </div>
-
-          <!-- Tarjeta: Teléfonos -->
-          <div class="contacto-card" aria-label="Teléfonos de contacto">
-            <div class="contacto-card__icon" style="--c-accent:#0A6C9E; --c-soft:rgba(10,108,158,0.10)">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <path d="M8 4h4l2 5-2.5 1.5A16 16 0 0018 16.5L19.5 14l5 2v4a2 2 0 01-2 2C9.16 22 6 8.84 6 6a2 2 0 012-2z" stroke="#0A6C9E" stroke-width="1.8" stroke-linejoin="round" fill="rgba(10,108,158,0.08)"/>
-              </svg>
-            </div>
-            <h3 class="contacto-card__title">Teléfonos</h3>
-            <p class="contacto-card__info">
-              <a href="tel:+5166402682" class="contacto-card__tel">(066) 402-682</a>
-              <span class="contacto-card__tel-label">Fijo — Secretaría</span>
-              <a href="tel:+51931410702" class="contacto-card__tel">931 410 702</a>
-              <span class="contacto-card__tel-label">Celular — Dirección</span>
-            </p>
-          </div>
-
-          <!-- Tarjeta: Facebook -->
-          <div class="contacto-card contacto-card--fb" aria-label="Página de Facebook">
-            <div class="contacto-card__icon" style="--c-accent:#1877F2; --c-soft:rgba(24,119,242,0.10)">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <circle cx="14" cy="14" r="12" fill="rgba(24,119,242,0.10)" stroke="#1877F2" stroke-width="1.8"/>
-                <path d="M17 9h-2a2 2 0 00-2 2v2H11v3h2v7h3v-7h2l.5-3H16v-2a.5.5 0 01.5-.5H17V9z" fill="#1877F2"/>
-              </svg>
-            </div>
-            <h3 class="contacto-card__title">Facebook Oficial</h3>
-            <p class="contacto-card__info">Síguenos para novedades, fotos de estudiantes y anuncios de matrícula.</p>
-            <a href="https://www.facebook.com/joaquin.lopezantay" data-red="facebook" target="_blank" rel="noopener noreferrer"
-              class="contacto-card__link contacto-card__link--fb"
-              aria-label="Visitar página de Facebook del CETPRO">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
-                <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/>
-              </svg>
-              joaquin.lopezantay — Ver página
-            </a>
-          </div>
-
-          <!-- Tarjeta: Horario de atención -->
-          <div class="contacto-card" aria-label="Horario de atención">
-            <div class="contacto-card__icon" style="--c-accent:#1A7F26; --c-soft:rgba(26,127,38,0.10)">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <circle cx="14" cy="14" r="11" stroke="#1A7F26" stroke-width="1.8" fill="rgba(26,127,38,0.08)"/>
-                <polyline points="14,7 14,14 18,17" stroke="#1A7F26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="contacto-card__title">Horario de Atención</h3>
-            <p class="contacto-card__info">
-              <strong>Lunes a Viernes</strong><br />
-              8:00 a.m. – 1:00 p.m.<br />
-              2:00 p.m. – 5:00 p.m.
-            </p>
-            <span class="contacto-card__badge">Secretaría Abierta</span>
-          </div>
-
+          {{{contactos}}}
         </div><!-- /.contacto-grid -->
+        <p class="contacto-mapa"><a href="{{mapa_url}}" class="contacto-card__link" target="_blank" rel="noopener noreferrer">Ver nuestra ubicación en el mapa →</a></p>
+
+        <!-- ── Solicitud de información: se deposita con contenido.depositar_solicitud ── -->
+        <div class="consulta" id="consulta">
+          <div class="consulta__intro">
+            <span class="section__eyebrow" aria-hidden="true">✦ ¿Tienes dudas?</span>
+            <h3 class="consulta__titulo">Solicita información</h3>
+            <p>Déjanos tu correo y celular y Secretaría se comunicará contigo. No pedimos tu DNI.
+              Este formulario es para personas <strong>desde los 14 años</strong>.</p>
+          </div>
+          {{{formulario_no_disponible}}}
+          <form class="consulta__form" id="form-consulta" action="/api/solicitudes" method="post" novalidate>
+            <fieldset class="consulta__grupo" {{formulario_estado}}>
+              <div class="consulta__fila">
+                <label class="consulta__campo">
+                  <span>Correo electrónico</span>
+                  <input name="correo" type="email" maxlength="254" autocomplete="email" required>
+                </label>
+                <label class="consulta__campo">
+                  <span>Celular <small>(9 dígitos, empieza con 9)</small></span>
+                  <input name="celular" type="tel" inputmode="numeric" maxlength="9" pattern="9[0-9]{8}" autocomplete="tel-national" required>
+                </label>
+              </div>
+              <div class="consulta__fila">
+                <label class="consulta__campo">
+                  <span>Programa de interés</span>
+                  <select name="programa" id="f-programa" required>
+                    <option value="">— Elige un programa —</option>
+                    {{{opciones_programas}}}
+                  </select>
+                </label>
+                <label class="consulta__campo">
+                  <span>Turno de interés</span>
+                  <select name="turno" required>
+                    <option value="">— Elige un turno —</option>
+                    {{{opciones_turnos}}}
+                  </select>
+                </label>
+              </div>
+              <label class="consulta__campo">
+                <span>Nombre <small>(opcional)</small></span>
+                <input name="nombre" type="text" maxlength="80" autocomplete="given-name">
+              </label>
+              <label class="consulta__campo">
+                <span>Mensaje <small>(opcional, hasta 500 caracteres)</small></span>
+                <textarea name="mensaje" rows="4" maxlength="500" aria-describedby="consulta-sensibles"></textarea>
+                <small id="consulta-sensibles" class="consulta__ayuda">No escribas datos sensibles (salud, religión, opiniones políticas u otros).</small>
+              </label>
+              <label class="consulta__trampa" aria-hidden="true">Sitio web <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label>
+              <div class="consulta__aviso" id="consulta-aviso">
+                <p class="consulta__aviso-titulo">Aviso de privacidad <small>(versión <span id="aviso-version">{{aviso_version}}</span>)</small></p>
+                <div class="consulta__aviso-texto" id="aviso-texto" tabindex="0">{{aviso_texto}}</div>
+              </div>
+              <input type="hidden" name="aviso" id="aviso-uid" value="{{aviso_uid}}">
+              <label class="consulta__acepto">
+                <input name="consentimiento" type="checkbox" required>
+                <span>He leído el aviso de privacidad y acepto que el CETPRO use estos datos para responder mi solicitud.</span>
+              </label>
+              <div class="consulta__acciones">
+                <button class="btn btn--cta" type="submit" disabled>Enviar solicitud</button>
+                <p class="consulta__estado" id="consulta-estado" role="status" aria-live="polite"></p>
+              </div>
+            </fieldset>
+          </form>
+        </div>
 
       </div>
     </section><!-- /#contacto -->
@@ -996,7 +699,7 @@
         <!-- ── Columna 1: Marca institucional ── -->
         <div class="footer__brand-col">
           <a href="#inicio" class="footer__logo" aria-label="Ir al inicio">
-            <img src="img/logo.jpg" alt="" width="56" height="56" class="footer__logo-img" />
+            <img src="/img/logo.jpg" alt="" width="56" height="56" class="footer__logo-img" />
             <div class="footer__logo-text">
               <span class="footer__logo-name">CETPRO</span>
               <span class="footer__logo-sub">Joaquín López Antay</span>
@@ -1006,19 +709,8 @@
             Formando profesionales técnicos con identidad ayacuchana desde hace décadas.
             Educación pública, gratuita y de calidad.
           </p>
-          <!-- Botón Facebook destacado -->
-          <a href="https://www.facebook.com/joaquin.lopezantay" data-red="facebook" target="_blank" rel="noopener noreferrer"
-            class="footer__fb-btn" aria-label="Visitar nuestra página de Facebook">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-              <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/>
-            </svg>
-            Síguenos en Facebook
-          </a>
-          <a href="https://www.youtube.com/channel/UCECSHifrlczh9HVelccs7hQ" data-red="youtube" target="_blank" rel="noopener noreferrer"
-            class="footer__fb-btn footer__yt-btn" aria-label="Ver nuestro canal de YouTube">
-            <svg width="18" height="18" aria-hidden="true"><use href="#i-yt"/></svg>
-            Mira nuestros videos
-          </a>
+          <!-- Enlaces a redes (contenido.v_enlaces) -->
+          {{{botones_redes}}}
         </div>
 
         <!-- ── Columna 2: Navegación rápida ── -->
@@ -1042,12 +734,9 @@
             Carreras
           </h3>
           <ul class="footer__nav-list" role="list">
-            <li><a href="#carreras" class="footer__nav-link">Gastronomía</a></li>
-            <li><a href="#carreras" class="footer__nav-link">Panadería</a></li>
-            <li><a href="#carreras" class="footer__nav-link">Estilismo</a></li>
-            <li><a href="#carreras" class="footer__nav-link">Soporte Técnico</a></li>
-            <li><a href="#carreras" class="footer__nav-link">Confección de Prendas</a></li>
-            <li><a href="#carreras" class="footer__nav-link">Ver todas →</a></li>
+            <li><a href="#carreras" class="footer__nav-link">Ver los {{total_carreras}} programas →</a></li>
+            <li><a href="#convocatoria" class="footer__nav-link">Convocatorias vigentes</a></li>
+            <li><a href="#consulta" class="footer__nav-link">Solicitar información</a></li>
           </ul>
         </div>
 
@@ -1057,30 +746,8 @@
             <span class="footer__col-title-accent" aria-hidden="true">✦</span>
             Contacto
           </h3>
-          <ul class="footer__contact-list" role="list">
-            <li class="footer__contact-item">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z" stroke="#F9BB23" stroke-width="1.3"/>
-                <circle cx="8" cy="6" r="2" stroke="#F9BB23" stroke-width="1.3"/>
-              </svg>
-              <a href="https://maps.app.goo.gl/Ar9msovMqRNFHvnj9" target="_blank" rel="noopener noreferrer" class="footer__tel" aria-label="Ver la dirección en Google Maps">Jr. Bellido N.° 771<br/>Ayacucho, Perú</a>
-            </li>
-            <li class="footer__contact-item">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4.5 2.5h2l1 3-1.5 1A9 9 0 0011 11l1-1.5 3 1v2A1 1 0 0114 13.5C7.1 13.5 2.5 8.9 2.5 2A1 1 0 013.5 1h1z" stroke="#F9BB23" stroke-width="1.3" stroke-linejoin="round"/>
-              </svg>
-              <span>
-                <a href="tel:+5166402682" class="footer__tel">(066) 402-682</a><br/>
-                <a href="tel:+51931410702" class="footer__tel">931 410 702</a>
-              </span>
-            </li>
-            <li class="footer__contact-item">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="8" cy="8" r="6" stroke="#F9BB23" stroke-width="1.3"/>
-                <polyline points="8,4 8,8 10,10" stroke="#F9BB23" stroke-width="1.3" stroke-linecap="round"/>
-              </svg>
-              <span>Lun – Vie: 8:00 – 17:00 hrs.</span>
-            </li>
+          <ul class="footer__contact-list" role="list">{{{contacto_pie}}}
+            <li class="footer__contact-item"><a href="{{mapa_url}}" target="_blank" rel="noopener noreferrer" class="footer__tel">Ver en el mapa →</a></li>
           </ul>
         </address>
 
@@ -1091,8 +758,8 @@
     <div class="footer__bottom">
       <div class="footer__bottom-inner">
         <p class="footer__copyright">
-          © <span id="anio">2026</span> CETPRO Joaquín López Antay · Ayacucho, Perú
-          · Institución Educativa Pública — <abbr title="Ministerio de Educación">MINEDU</abbr>
+          © <span id="anio">{{anio}}</span> {{institucion_nombre}} · Institución Educativa Pública — <abbr title="Ministerio de Educación">MINEDU</abbr><br>
+          <small>{{{linea_institucional}}}</small>
         </p>
         <p class="footer__credits">
           Diseño Web: Servicio Social — Ingeniería de Sistemas
@@ -1103,7 +770,7 @@
 
   </footer><!-- /footer -->
 
-  <!-- ── Botón flotante de WhatsApp (el número se configura en js/main.js) ── -->
+  <!-- ── Botón flotante de WhatsApp: solo si hay un enlace https://wa.me/... en contenido.v_enlaces ── -->
   <a class="wa-flotante" data-red="whatsapp" href="#" target="_blank" rel="noopener noreferrer"
     aria-label="Escríbenos por WhatsApp">
     <svg aria-hidden="true"><use href="#i-wa"/></svg>
@@ -1111,7 +778,9 @@
   </a>
 
   <!-- ── JavaScript Principal ──────────────────────────────────── -->
-  <script src="js/main.js?v=8" defer></script>
+  {{{datos_sitio}}}
+  <script src="/components/main.js?v=20" defer></script>
+  <script src="/components/consulta.js?v=20" defer></script>
 
 </body>
 </html>
