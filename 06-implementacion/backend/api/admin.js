@@ -7,7 +7,7 @@
 'use strict';
 
 const express = require('express');
-const db = require('../../database/db');
+const db = require('../database/db');
 const datos = require('../datos');
 const { requiereSesion, antiCSRF } = require('../utils/auth');
 const { recibir, guardarImagen, borrarImagen } = require('../utils/subidas');

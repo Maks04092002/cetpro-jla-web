@@ -6,7 +6,7 @@
 'use strict';
 
 const db = require('./db');
-const { hashClave } = require('../src/utils/auth');
+const { hashClave } = require('../utils/auth');
 
 (async () => {
   const [usuario, clave, nombre = 'Administrador'] = process.argv.slice(2);

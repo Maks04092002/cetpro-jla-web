@@ -19,7 +19,7 @@ const path   = require('path');
 const config = require('./config');
 const ICONOS = require('./iconos-programas');
 
-const RUTA_PAGINAS = path.join(__dirname, '..', 'pages');
+const RUTA_PAGINAS = path.join(config.rutaFrontend, 'pages');
 
 /* ── Utilidades ──────────────────────────────────────────────── */
 const esc = (s) => String(s ?? '')

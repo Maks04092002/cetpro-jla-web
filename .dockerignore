@@ -2,6 +2,15 @@ node_modules
 .env
 *.crt
 *.pem
-test
+08-pruebas
+01-analisis-de-sistema
+02-arquitectura-de-software
+03-diseño-de-software
+04-modelo-c4
+05-especificaciones-sdd
+09-validacion-atributos-calidad
+06-implementacion/backend/database/*.sqlite*
+imagen/uploads/*/*
 *.md
 .git
+.github

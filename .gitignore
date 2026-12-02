@@ -3,6 +3,6 @@ node_modules/
 *.crt
 *.pem
 .claude/
-database/*.sqlite*
-public/uploads/*/*
-!public/uploads/*/.gitkeep
+06-implementacion/backend/database/*.sqlite*
+imagen/uploads/*/*
+!imagen/uploads/*/.gitkeep

@@ -12,7 +12,7 @@
 const fs   = require('fs');
 const path = require('path');
 const initSqlJs = require('sql.js');
-const config = require('../src/utils/config');
+const config = require('../utils/config');
 
 const RUTA_BD     = config.rutaBD;
 const RUTA_SCHEMA = path.join(__dirname, 'schema.sql');

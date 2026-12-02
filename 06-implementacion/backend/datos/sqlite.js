@@ -11,7 +11,7 @@
 'use strict';
 
 const crypto = require('crypto');
-const db = require('../../database/db');
+const db = require('../database/db');
 const auth = require('../utils/auth');
 
 const TURNOS = [

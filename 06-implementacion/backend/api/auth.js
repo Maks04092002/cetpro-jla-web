@@ -4,7 +4,7 @@
 'use strict';
 
 const express = require('express');
-const db = require('../../database/db');
+const db = require('../database/db');
 const auth = require('../utils/auth');
 const v = require('../utils/validar');
 

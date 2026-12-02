@@ -3,12 +3,12 @@
   "version": "2.0.0",
   "private": true,
   "description": "Web institucional del CETPRO Joaquín López Antay (Ayacucho), integrada con el Sistema de Gestión Académica por las vistas contenido.v_*",
-  "main": "src/server.js",
+  "main": "06-implementacion/backend/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "test": "node --test test/web.test.js",
-    "crear-admin": "node database/crear-admin.js"
+    "start": "node 06-implementacion/backend/server.js",
+    "dev": "node --watch 06-implementacion/backend/server.js",
+    "test": "node --test 08-pruebas/web.test.js",
+    "crear-admin": "node 06-implementacion/backend/database/crear-admin.js"
   },
   "engines": {
     "node": ">=20"

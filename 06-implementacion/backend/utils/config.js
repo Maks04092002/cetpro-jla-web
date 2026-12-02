@@ -11,7 +11,7 @@
 const fs   = require('fs');
 const path = require('path');
 
-const RAIZ = path.join(__dirname, '..', '..');
+const RAIZ = path.join(__dirname, '..', '..', '..');
 
 // Lector mínimo de .env (CLAVE=valor), sin dependencias. Nunca se versiona.
 const rutaEnv = path.join(RAIZ, '.env');
@@ -41,7 +41,10 @@ function urlBaseImagenes(valor) {
 const conexion = env('CETPRO__Web__BaseDeDatos__Conexion');
 
 module.exports = {
-  raiz:   RAIZ,
+  raiz:         RAIZ,
+  rutaBackend:  path.join(RAIZ, '06-implementacion', 'backend'),
+  rutaFrontend: path.join(RAIZ, '06-implementacion', 'frontend'),
+  rutaImagen:   path.join(RAIZ, 'imagen'),
   puerto: entero(env('PORT'), 1, 65535, 3000),
 
   /** Cadena de conexión de rol_web (servidor, base, usuario, contraseña, sslmode=verify-full). */
@@ -69,8 +72,8 @@ module.exports = {
   https:         env('CETPRO__Web__Https') === 'true',
 
   // Panel administrador en modo demostración local (SQLite)
-  rutaBD:       env('DB_PATH') || path.join(RAIZ, 'database', 'cetpro.sqlite'),
-  rutaUploads:  path.join(RAIZ, 'public', 'uploads'),
+  rutaBD:       env('DB_PATH') || path.join(RAIZ, '06-implementacion', 'backend', 'database', 'cetpro.sqlite'),
+  rutaUploads:  path.join(RAIZ, 'imagen', 'uploads'),
   cookieSegura: env('COOKIE_SEGURA') === 'true' || env('CETPRO__Web__Https') === 'true',
   horasSesion:  entero(env('HORAS_SESION'), 1, 72, 8),
   maxImagenMB:  3,

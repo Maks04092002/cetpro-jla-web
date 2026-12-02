@@ -65,11 +65,11 @@ if (config.modoDemo) {
 
   app.get(['/admin', '/admin/', '/admin/index.html'], (req, res) => {
     if (!auth.sesionActual(req)) return res.redirect('/admin/login.html');
-    res.set('Cache-Control', 'no-store').sendFile(RUTA('src', 'admin', 'index.html'));
+    res.set('Cache-Control', 'no-store').sendFile(path.join(config.rutaFrontend, 'admin', 'index.html'));
   });
   app.get('/admin/login.html', (req, res) => {
     if (auth.sesionActual(req)) return res.redirect('/admin/');
-    res.set('Cache-Control', 'no-store').sendFile(RUTA('src', 'admin', 'login.html'));
+    res.set('Cache-Control', 'no-store').sendFile(path.join(config.rutaFrontend, 'admin', 'login.html'));
   });
 }
 
@@ -103,12 +103,12 @@ app.get('/matricula.html', (req, res) => res.redirect(301, '/#consulta'));
 /* ── Archivos estáticos ──────────────────────────────────────── */
 const estatico = (carpeta) => express.static(carpeta, { index: false, maxAge: '1h' });
 if (config.modoDemo) {
-  app.use('/admin',   estatico(RUTA('src', 'admin')));
-  app.use('/uploads', estatico(RUTA('public', 'uploads')));
+  app.use('/admin',   estatico(path.join(config.rutaFrontend, 'admin')));
+  app.use('/uploads', estatico(config.rutaUploads));
 }
-app.use('/components', estatico(RUTA('src', 'components')));
-app.use('/styles',     estatico(RUTA('src', 'styles')));
-app.use('/img',        estatico(RUTA('public', 'img')));
+app.use('/components', estatico(path.join(config.rutaFrontend, 'components')));
+app.use('/styles',     estatico(path.join(config.rutaFrontend, 'styles')));
+app.use('/img',        estatico(path.join(config.rutaImagen, 'img')));
 
 /* ── 404 y errores ───────────────────────────────────────────── */
 const paginaSimple = (titulo, texto) =>

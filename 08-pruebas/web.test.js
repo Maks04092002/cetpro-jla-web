@@ -16,8 +16,8 @@ process.env.DB_PATH = bdTemporal;
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { app } = require('../src/server');
-const render = require('../src/utils/render');
+const { app } = require('../06-implementacion/backend/server');
+const render = require('../06-implementacion/backend/utils/render');
 
 const PROG = '00000000-0000-4000-8000-000000000008'; // Soporte Técnico (demo)
 const TURNO = '00000000-0000-4000-9000-000000000001';
