@@ -17,7 +17,6 @@
 const fs     = require('fs');
 const path   = require('path');
 const config = require('./config');
-const ICONOS = require('./iconos-programas');
 
 const RUTA_PAGINAS = path.join(config.rutaFrontend, 'pages');
 
@@ -86,8 +85,24 @@ function sanearCuerpo(html) {
 /* ── Programas de estudio (contenido.v_programas) ────────────── */
 const PALETA = ['#0A6C9E', '#B84E0C', '#1A7F26', '#9A6A00', '#C0262D', '#0A5F8C'];
 
-const ICONO_GENERICO =
-  '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 18 24 9l18 9-18 9-18-9Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 22v9c0 3 5 6 11 6s11-3 11-6v-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M42 18v11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+// Imágenes generadas de referencia; las fotografías publicadas tienen prioridad.
+const IMAGENES_REFERENCIALES = Object.freeze({
+  'servicio basico gastronomico': 'gastronomia.webp',
+  'panaderia': 'panaderia.webp',
+  'cuidado del adulto mayor': 'adulto-mayor.webp',
+  'mantenimiento de casas': 'mantenimiento-casas.webp',
+  'estilismo': 'estilismo.webp',
+  'mantenimiento electronico': 'electronica.webp',
+  'confeccion de prendas': 'confeccion.webp',
+  'soporte tecnico': 'soporte-tecnico.webp',
+  'apoyo administrativo': 'administracion.webp',
+});
+
+function imagenReferencial(nombre) {
+  const clave = String(nombre ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const archivo = Object.hasOwn(IMAGENES_REFERENCIALES, clave) ? IMAGENES_REFERENCIALES[clave] : null;
+  return archivo ? `/img/programas/${archivo}` : '';
+}
 
 /** Enriquece cada programa con lo que la web necesita para mostrarlo. */
 function prepararProgramas(programas, convocatorias, modo) {
@@ -96,11 +111,14 @@ function prepararProgramas(programas, convocatorias, modo) {
     const unicos = (lista) => [...new Set(lista.filter(Boolean))];
     const turnosConv = unicos(suyas.map(c => c.turno));
     const reqsConv = unicos(suyas.map(c => c.requisitos));
+    const imagenPublicada = resolverImagen(p.imagen_clave, modo);
+    const imagenDeReferencia = imagenPublicada ? '' : imagenReferencial(p.nombre);
     return {
       ...p,
       tecnico: Number(p.duracion_anios) === 2,
       color: p.color || PALETA[i % PALETA.length],
-      imagen: resolverImagen(p.imagen_clave, modo),
+      imagen: imagenPublicada || imagenDeReferencia,
+      imagenReferencial: Boolean(imagenDeReferencia),
       turnos: turnosConv.length ? turnosConv : (p.turnos_propios || []),
       requisitos: reqsConv.length ? reqsConv : (p.requisitos_propios || []),
     };
@@ -108,20 +126,17 @@ function prepararProgramas(programas, convocatorias, modo) {
 }
 
 function tarjetaPrograma(p) {
-  const anios = `${p.duracion_anios} ${Number(p.duracion_anios) === 1 ? 'Año' : 'Años'}`;
+  const anios = `${p.duracion_anios} ${Number(p.duracion_anios) === 1 ? 'año' : 'años'}`;
   const foto = p.imagen
     ? `<figure class="foto card__foto"><img src="${esc(p.imagen)}" alt="" loading="lazy" decoding="async"></figure>`
     : '';
   return `
           <article class="card" data-category="${p.tecnico ? 'tecnico' : 'auxiliar'}" data-carrera="${esc(p.uid)}"
-            style="--card-color:${p.color}; --card-soft:${suave(p.color)};"
             aria-label="Programa: ${esc(p.nombre)}">${foto}
             <div class="card__header">
-              <div class="card__icon" style="background:var(--card-soft); border-color:var(--card-color); color:var(--card-color)">
-                ${ICONOS[p.nombre] || ICONO_GENERICO}
-              </div>
               <div class="card__badges">
-                <span class="badge badge--ciclo${p.tecnico ? ' badge--ciclo-tecnico' : ''}">${anios}</span>
+                <span class="card__ciclo-tag">${p.tecnico ? 'Técnico' : 'Auxiliar técnico'}</span>
+                <span class="card__duracion">${anios}</span>
               </div>
             </div>
             <div class="card__body">
@@ -129,13 +144,11 @@ function tarjetaPrograma(p) {
               <p class="card__desc">${esc(p.descripcion_corta)}</p>
             </div>
             <div class="card__footer">
-              <span class="card__ciclo-tag${p.tecnico ? ' card__ciclo-tag--tecnico' : ''}">${p.tecnico ? 'Ciclo Técnico' : 'Auxiliar Técnico'}</span>
               <button class="btn card__btn-detalle" data-carrera="${esc(p.uid)}"
                 aria-label="Ver detalles de ${esc(p.nombre)}" type="button">
-                Ver Detalles →
+                Ver detalles <span aria-hidden="true">→</span>
               </button>
             </div>
-            <div class="card__glow" aria-hidden="true"></div>
           </article>`;
 }
 
@@ -161,12 +174,9 @@ function seccionConvocatorias(lista) {
       <div class="section__container">
         <details class="convocatoria__caja" open>
           <summary>
-            <span class="convocatoria__icono" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-            </span>
             <span class="convocatoria__texto">
               <strong id="convocatoria-titulo">Convocatorias de matrícula vigentes</strong>
-              <ul class="convocatoria__datos"><li>${lista.length} ${lista.length === 1 ? 'convocatoria' : 'convocatorias'} confirmadas por la Dirección</li></ul>
+              <ul class="convocatoria__datos"><li>${lista.length} ${lista.length === 1 ? 'convocatoria confirmada' : 'convocatorias confirmadas'} por la Dirección</li></ul>
             </span>
             <span class="convocatoria__boton">Ver detalle <span aria-hidden="true">→</span></span>
           </summary>
@@ -190,9 +200,7 @@ function seccionNoticias(lista, modo) {
     return `
           <article class="noticia-card">
             <a href="/noticias/${esc(n.uid)}" class="noticia-card__enlace">
-              <figure class="foto noticia-card__foto">${img
-                ? `<img src="${esc(img)}" alt="${esc(n.imagen_texto_alternativo)}" loading="lazy" decoding="async">`
-                : '<span class="noticia-card__sin-foto" aria-hidden="true">✦</span>'}</figure>
+              ${img ? `<figure class="foto noticia-card__foto"><img src="${esc(img)}" alt="${esc(n.imagen_texto_alternativo)}" loading="lazy" decoding="async"></figure>` : ''}
               <div class="noticia-card__cuerpo">
                 <time datetime="${esc(dia)}">${esc(fechaCivil(dia))}</time>
                 <h3>${esc(n.titulo)}</h3>
@@ -206,8 +214,7 @@ function seccionNoticias(lista, modo) {
     <section id="noticias" class="section noticias-section" aria-labelledby="noticias-title">
       <div class="section__container">
         <div class="section__header">
-          <span class="section__eyebrow" aria-hidden="true">✦ Vida institucional</span>
-          <h2 id="noticias-title" class="section__title">Noticias y <span class="section__title-highlight">actividades</span></h2>
+          <h2 id="noticias-title" class="section__title">Noticias y actividades</h2>
         </div>
         <div class="noticias-grid">${tarjetas}
         </div>
@@ -307,6 +314,7 @@ function bloqueDatos(programas, enlaces, youtubeVideo = '') {
       requisitos: p.requisitos,
       turnos: p.turnos,
       imagen: p.imagen,
+      imagenReferencial: p.imagenReferencial,
     }])),
     galeria: [],
   };
@@ -337,7 +345,7 @@ function paginaInicio(d, modo) {
   const formularioActivo = Boolean(d.aviso && programas.length && d.turnos.length);
   return plantilla(leerPagina('index.html'), {
     ...varsComunes(d, modo),
-    inicio_eyebrow: d.inicio?.eyebrow || '✦ Educación técnica pública · Ayacucho',
+    inicio_eyebrow: (d.inicio?.eyebrow || 'Educación técnica pública · Ayacucho').replace(/^\s*✦\s*/, ''),
     inicio_titulo: d.inicio?.titulo || 'Aprende un oficio y',
     inicio_titulo_destacado: d.inicio?.titulo_destacado || 'construye tu futuro',
     inicio_lead: d.inicio?.lead || 'Formación técnico-productiva gratuita con la tradición del maestro Joaquín López Antay: arte, técnica y progreso para nuestra región.',

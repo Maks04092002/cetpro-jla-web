@@ -49,9 +49,17 @@ const MenuHamburguesa = (() => {
   const navPrincipal   = document.getElementById('main-nav');
   const overlay        = document.getElementById('nav-overlay');
   const header         = document.getElementById('header');
+  const vistaMovil     = window.matchMedia('(max-width: 1023px)');
 
   // ── Estado ──
   let estaAbierto = false;
+
+  const sincronizarAccesibilidad = () => {
+    const oculto = vistaMovil.matches && !estaAbierto;
+    navPrincipal.inert = oculto;
+    if (oculto) navPrincipal.setAttribute('aria-hidden', 'true');
+    else navPrincipal.removeAttribute('aria-hidden');
+  };
 
   /**
    * Abre el menú móvil.
@@ -60,6 +68,8 @@ const MenuHamburguesa = (() => {
    * - Bloquea el scroll del body.
    */
   const abrirMenu = () => {
+    if (!vistaMovil.matches) return;
+    document.body.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`);
     estaAbierto = true;
 
     // Animaciones CSS
@@ -75,10 +85,11 @@ const MenuHamburguesa = (() => {
     // Accesibilidad
     btnHamburguesa.setAttribute('aria-expanded', 'true');
     btnHamburguesa.setAttribute('aria-label', 'Cerrar menú de navegación');
-    navPrincipal.removeAttribute('aria-hidden');
+    sincronizarAccesibilidad();
 
     // Bloquear scroll del documento mientras el menú está abierto
     document.body.style.overflow = 'hidden';
+    navPrincipal.querySelector('a[href]')?.focus();
   };
 
   /**
@@ -105,7 +116,11 @@ const MenuHamburguesa = (() => {
     // Accesibilidad
     btnHamburguesa.setAttribute('aria-expanded', 'false');
     btnHamburguesa.setAttribute('aria-label', 'Abrir menú de navegación');
-    navPrincipal.setAttribute('aria-hidden', 'true');
+    // Evitar que el foco quede dentro de un panel que pasa a ser inert.
+    if (navPrincipal.contains(document.activeElement) && vistaMovil.matches) {
+      btnHamburguesa.focus();
+    }
+    sincronizarAccesibilidad();
 
     // Restaurar scroll del documento
     document.body.style.overflow = '';
@@ -127,19 +142,23 @@ const MenuHamburguesa = (() => {
    */
   const init = () => {
     if (!btnHamburguesa || !navPrincipal || !overlay) return;
+    sincronizarAccesibilidad();
 
     // Click en el botón hamburguesa
     btnHamburguesa.addEventListener('click', toggleMenu);
 
     // Click en el overlay cierra el menú
-    overlay.addEventListener('click', cerrarMenu);
+    overlay.addEventListener('click', () => {
+      cerrarMenu();
+      btnHamburguesa.focus();
+    });
 
     // Click en un enlace del menú cierra el panel (móvil)
     const enlacesNav = navPrincipal.querySelectorAll('.nav__link, .btn--cta');
     enlacesNav.forEach(enlace => {
       enlace.addEventListener('click', () => {
         // Solo cerrar si estamos en móvil (menú panel activo)
-        if (window.innerWidth < 1024) {
+        if (vistaMovil.matches) {
           cerrarMenu();
         }
       });
@@ -151,13 +170,28 @@ const MenuHamburguesa = (() => {
         cerrarMenu();
         btnHamburguesa.focus(); // Retornar foco al botón (accesibilidad)
       }
+      if (evento.key === 'Tab' && estaAbierto) {
+        const controles = Array.from(header.querySelectorAll('a[href], button:not([disabled])'))
+          .filter(el => el.getClientRects().length && !el.closest('[inert]'));
+        const primero = controles[0];
+        const ultimo = controles[controles.length - 1];
+        if (evento.shiftKey && (document.activeElement === primero || !header.contains(document.activeElement))) {
+          evento.preventDefault();
+          ultimo?.focus();
+        } else if (!evento.shiftKey && (document.activeElement === ultimo || !header.contains(document.activeElement))) {
+          evento.preventDefault();
+          primero?.focus();
+        }
+      }
     });
 
     // Al redimensionar a desktop: cerrar el menú y limpiar estado
+    vistaMovil.addEventListener('change', () => {
+      if (!vistaMovil.matches && estaAbierto) cerrarMenu();
+      sincronizarAccesibilidad();
+    });
     window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024 && estaAbierto) {
-        cerrarMenu();
-      }
+      if (estaAbierto) document.body.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`);
     });
   };
 
@@ -226,22 +260,22 @@ const HeaderScroll = (() => {
    ──────────────────────────────────────────────────────────────── */
 const ScrollSpy = (() => {
 
-  const OFFSET = 100; // margen superior en píxeles (altura del header)
-
   /**
    * Actualiza el enlace activo según la sección visible.
    */
   const actualizarEnlaceActivo = () => {
-    const secciones = document.querySelectorAll('section[id]');
+    const secciones = document.querySelectorAll('section[id]:not([hidden])');
     const enlacesNav = document.querySelectorAll('.nav__link');
 
     let seccionActiva = null;
-    const scrollY = window.scrollY + OFFSET;
+    const scrollY = window.scrollY + (document.getElementById('header')?.offsetHeight || 72) + 24;
 
     // Encontrar la sección cuyo top es menor al scroll actual
     secciones.forEach(seccion => {
-      if (seccion.offsetTop <= scrollY) {
-        seccionActiva = seccion.id;
+      const destinoNav = seccion.id === 'convocatoria' ? 'carreras'
+        : seccion.id === 'noticias' ? 'redes' : seccion.id;
+      if (seccion.offsetTop <= scrollY && Array.from(enlacesNav).some(a => a.hash === `#${destinoNav}`)) {
+        seccionActiva = destinoNav;
       }
     });
 
@@ -252,7 +286,7 @@ const ScrollSpy = (() => {
 
       if (enlace.getAttribute('href') === `#${seccionActiva}`) {
         enlace.classList.add('nav__link--active');
-        enlace.setAttribute('aria-current', 'page');
+        enlace.setAttribute('aria-current', 'location');
       }
     });
   };
@@ -285,69 +319,32 @@ const ScrollSpy = (() => {
 const SmoothScroll = (() => {
 
   const init = () => {
-    // Seleccionar todos los enlaces internos (#)
-    const enlacesInternos = document.querySelectorAll('a[href^="#"]');
+    // Delegar permite cerrar primero el menú o modal antes de enfocar el destino.
+    document.addEventListener('click', (evento) => {
+      if (evento.defaultPrevented || evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      const enlace = evento.target.closest('a[href^="#"]');
+      const href = enlace?.getAttribute('href');
+      if (!href || href === '#') return;
 
-    enlacesInternos.forEach(enlace => {
-      enlace.addEventListener('click', (evento) => {
-        const href = enlace.getAttribute('href');
-        if (!href || href === '#') return;
+      let id;
+      try { id = decodeURIComponent(href.slice(1)); }
+      catch { return; }
+      const destino = document.getElementById(id);
+      if (!destino || destino.hidden) return;
+      evento.preventDefault();
 
-        const destino = document.querySelector(href);
-        if (!destino) return;
-
-        evento.preventDefault();
-
-        const headerHeight = document.getElementById('header')?.offsetHeight || 72;
-        const posicionDestino = destino.getBoundingClientRect().top
-                                + window.scrollY
-                                - headerHeight
-                                - 8; // 8px de margen extra
-
-        window.scrollTo({
-          top: posicionDestino,
-          behavior: 'smooth'
-        });
+      const headerHeight = document.getElementById('header')?.offsetHeight || 72;
+      const posicionDestino = destino.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+      if (!destino.hasAttribute('tabindex')) {
+        destino.setAttribute('tabindex', '-1');
+        destino.addEventListener('blur', () => destino.removeAttribute('tabindex'), { once: true });
+      }
+      destino.focus({ preventScroll: true });
+      if (window.location.hash !== href) window.history.pushState(null, '', href);
+      window.scrollTo({
+        top: posicionDestino,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
       });
-    });
-  };
-
-  return { init };
-
-})();
-
-
-/* ────────────────────────────────────────────────────────────────
-   MÓDULO 5: ANIMACIÓN DE ENTRADA DEL HEADER
-   Al cargar la página, el header entra con una animación sutil
-   deslizándose desde arriba.
-   ──────────────────────────────────────────────────────────────── */
-const HeaderEntrada = (() => {
-
-  const init = () => {
-    const header = document.getElementById('header');
-    if (!header) return;
-
-    // Aplicar estado inicial (invisible, arriba)
-    header.style.transition = 'none';
-    header.style.transform = 'translateY(-100%)';
-    header.style.opacity = '0';
-
-    // Forzar reflow
-    header.getBoundingClientRect();
-
-    // Iniciar animación en el siguiente frame
-    requestAnimationFrame(() => {
-      header.style.transition = 'transform 600ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms ease';
-      header.style.transform = 'translateY(0)';
-      header.style.opacity = '1';
-
-      // Limpiar estilos inline al terminar (dejar que CSS tome control)
-      setTimeout(() => {
-        header.style.transition = '';
-        header.style.transform = '';
-        header.style.opacity = '';
-      }, 650);
     });
   };
 
@@ -363,21 +360,11 @@ const HeaderEntrada = (() => {
    ════════════════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Verificar soporte de preferencia de movimiento reducido
-  const prefiereMenosMovimiento = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-
   // Inicializar módulos — Paso 1
   MenuHamburguesa.init();
   HeaderScroll.init();
   ScrollSpy.init();
   SmoothScroll.init();
-
-  // Solo animar la entrada si el usuario no prefiere menos movimiento
-  if (!prefiereMenosMovimiento) {
-    HeaderEntrada.init();
-  }
 
   // Inicializar módulos — Paso 2: Carreras
   TabsFiltros.init();
@@ -463,7 +450,9 @@ const TabsFiltros = (() => {
       const estaActivo = tab === tabActivo;
       tab.classList.toggle('tab--active', estaActivo);
       tab.setAttribute('aria-selected', estaActivo.toString());
+      tab.tabIndex = estaActivo ? 0 : -1;
     });
+    document.getElementById('carreras-grid')?.setAttribute('aria-labelledby', tabActivo.id);
   };
 
   /**
@@ -492,6 +481,10 @@ const TabsFiltros = (() => {
       indiceSiguiente = (indiceActual + 1) % listaTabsArr.length;
     } else if (evento.key === 'ArrowLeft') {
       indiceSiguiente = (indiceActual - 1 + listaTabsArr.length) % listaTabsArr.length;
+    } else if (evento.key === 'Home') {
+      indiceSiguiente = 0;
+    } else if (evento.key === 'End') {
+      indiceSiguiente = listaTabsArr.length - 1;
     } else {
       return; // Ignorar otras teclas
     }
@@ -510,6 +503,7 @@ const TabsFiltros = (() => {
     });
 
     // Estado inicial: mostrar todos
+    actualizarTabActivo(tabs[0]);
     aplicarFiltro('todos');
   };
 
@@ -536,19 +530,32 @@ const ModalCarreras = (() => {
 
   // Elementos de contenido del modal
   const elColorBar   = document.getElementById('modal-color-bar');
-  const elIconWrap   = document.getElementById('modal-icon-wrap');
   const elCicloBadge = document.getElementById('modal-ciclo-badge');
   const elTitulo     = document.getElementById('modal-carrera-titulo');
   const elDuracion   = document.getElementById('modal-duracion');
   const elDesc       = document.getElementById('modal-descripcion');
   const elRequisitos = document.getElementById('modal-requisitos');
   const elTurnos     = document.getElementById('modal-turnos');
-  const elGaleria    = document.getElementById('modal-galeria');
 
   // Estado
   let estaAbierto = false;
   let carreraActual = null;
   let ultimoEnfocado = null; // Para restaurar el foco al cerrar
+  const fondoInert = new Map();
+
+  // Aislar el diálogo sin volver inert a su contenedor principal.
+  const aislarModal = () => {
+    let rama = overlay;
+    while (rama.parentElement && rama !== document.body) {
+      Array.from(rama.parentElement.children).forEach(elemento => {
+        if (elemento !== rama && !fondoInert.has(elemento)) {
+          fondoInert.set(elemento, elemento.inert);
+          elemento.inert = true;
+        }
+      });
+      rama = rama.parentElement;
+    }
+  };
 
   /**
    * Puebla el modal con los datos de la carrera.
@@ -560,35 +567,20 @@ const ModalCarreras = (() => {
 
     // ── Barra de color dinámica ──
     if (elColorBar) {
-      elColorBar.style.background =
-        `linear-gradient(90deg, ${datos.color}, ${datos.color}99)`;
-    }
-
-    // ── Ícono (clonar el SVG de la tarjeta correspondiente) ──
-    if (elIconWrap) {
-      const tarjeta = document.querySelector(
-        `.card[data-carrera="${idCarrera}"] .card__icon`
-      );
-      if (tarjeta) {
-        elIconWrap.innerHTML = tarjeta.innerHTML;
-        elIconWrap.style.background = datos.colorSoft;
-        elIconWrap.style.border = `2px solid ${datos.color}`;
-      }
+      elColorBar.style.background = 'var(--color-accent)';
     }
 
     // ── Badge de ciclo ──
     if (elCicloBadge) {
       elCicloBadge.textContent = datos.ciclo;
       const esTecnico = datos.ciclo.includes('Técnico') && !datos.ciclo.includes('Auxiliar');
-      elCicloBadge.style.background = esTecnico
-        ? 'rgba(29,78,216,0.10)'
-        : `${datos.color}15`;
-      elCicloBadge.style.color = esTecnico ? '#0A5F8C' : datos.color;
+      elCicloBadge.style.background = esTecnico ? 'var(--color-primary-light)' : 'var(--color-neutral)';
+      elCicloBadge.style.color = 'var(--color-primary-dark)';
     }
 
     // ── Título, duración, descripción ──
     if (elTitulo)   elTitulo.textContent   = datos.nombre;
-    if (elDuracion) elDuracion.textContent  = `📅 ${datos.duracion}`;
+    if (elDuracion) elDuracion.textContent  = datos.duracion;
     if (elDesc)     elDesc.textContent      = datos.descripcion;
 
     // ── Lista de requisitos ──
@@ -608,15 +600,9 @@ const ModalCarreras = (() => {
       elTurnos.replaceChildren(...datos.turnos.map(turno => {
         const chip = document.createElement('span');
         chip.className = 'turno-chip';
-        chip.textContent = `🕐 ${turno}`;
+        chip.textContent = turno;
         return chip;
       }));
-    }
-
-    // ── Galería de fotos del taller ──
-    if (elGaleria) {
-      document.getElementById('modal-fotos-section').hidden = true;
-      elGaleria.replaceChildren(...FotosCarreras.galeria(idCarrera, datos.nombre));
     }
 
     carreraActual = idCarrera;
@@ -638,19 +624,18 @@ const ModalCarreras = (() => {
     estaAbierto    = true;
 
     // Mostrar overlay
+    overlay.inert = false;
     overlay.removeAttribute('aria-hidden');
     overlay.classList.add('modal-overlay--visible');
+    overlay.scrollTop = 0;
+    modal.scrollTop = 0;
 
     // Bloquear scroll del fondo
     document.body.style.overflow = 'hidden';
 
-    // Mover el foco al modal (accesibilidad)
-    setTimeout(() => {
-      const primerFocusable = modal.querySelector(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      );
-      if (primerFocusable) primerFocusable.focus();
-    }, 300); // Esperar la animación de entrada
+    // El foco no depende de la duración de una animación.
+    btnCerrar?.focus({ preventScroll: true });
+    aislarModal();
   };
 
   /**
@@ -660,17 +645,19 @@ const ModalCarreras = (() => {
     if (!overlay) return;
     estaAbierto = false;
 
-    overlay.setAttribute('aria-hidden', 'true');
-    overlay.classList.remove('modal-overlay--visible');
-
     // Restaurar scroll
     document.body.style.overflow = '';
+    fondoInert.forEach((previo, elemento) => { elemento.inert = previo; });
+    fondoInert.clear();
 
     // Restaurar foco al elemento que abrió el modal
     if (ultimoEnfocado) {
-      ultimoEnfocado.focus();
+      ultimoEnfocado.focus({ preventScroll: true });
       ultimoEnfocado = null;
     }
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.inert = true;
+    overlay.classList.remove('modal-overlay--visible');
   };
 
   /**
@@ -706,6 +693,7 @@ const ModalCarreras = (() => {
    */
   const init = () => {
     if (!overlay || !modal) return;
+    overlay.inert = true;
 
     // Botones de cerrar (X y "Cerrar")
     [btnCerrar, btnCerrarGh].forEach(btn => {
@@ -843,7 +831,7 @@ const FotosCarreras = (() => {
     img.decoding = 'async';
     img.addEventListener('load', () => {
       fig.hidden = false;
-      const section = fig.closest('section[hidden], #modal-fotos-section');
+      const section = fig.closest('section[hidden]');
       if (section) section.hidden = false;
     });
     img.addEventListener('error', () => fig.remove());
@@ -851,19 +839,6 @@ const FotosCarreras = (() => {
     fig.append(img);
     return fig;
   };
-
-  /** Fotos de una carrera: su imagen principal + las de la galería. */
-  const fotosDe = (id) => {
-    const lista = [];
-    const principal = CARRERAS_DATA[id]?.imagen;
-    if (principal) lista.push({ src: principal, titulo: '' });
-    DATOS_SITIO.galeria.filter(g => g.carrera === id).forEach(g => lista.push(g));
-    return lista.slice(0, 6);
-  };
-
-  /** Fotos para la galería del modal. */
-  const galeria = (id, nombre) =>
-    fotosDe(id).map((f, i) => crearFoto(f.src, f.titulo || `Taller de ${nombre}, foto ${i + 1}`, 'foto--galeria'));
 
   /** Mural "Así se vive en nuestros talleres": últimas fotos de la galería. */
   const mural = (contenedor) => {
@@ -882,7 +857,7 @@ const FotosCarreras = (() => {
 
   const init = () => {};
 
-  return { init, galeria, mural };
+  return { init, mural };
 
 })();
 
@@ -948,29 +923,8 @@ const Redes = (() => {
 })();
 
 
-// Mejora progresiva: los valores finales son legibles sin animación.
+// Contenido complementario real, sin animar los datos institucionales.
 document.addEventListener('DOMContentLoaded', () => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const counters = document.querySelectorAll('[data-counter]');
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        const el = entry.target;
-        const target = Number(el.dataset.counter);
-        const start = performance.now();
-        const frame = now => {
-          const progress = reduced.matches ? 1 : Math.min((now - start) / 1000, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3))) + el.dataset.suffix;
-          if (progress < 1) requestAnimationFrame(frame);
-        };
-        requestAnimationFrame(frame);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(el => observer.observe(el));
-  }
-
   const grid = document.getElementById('talleres-grid');
   if (grid) FotosCarreras.mural(grid);
 

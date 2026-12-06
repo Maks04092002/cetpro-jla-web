@@ -36,15 +36,17 @@
     rel="stylesheet" />
 
   <!-- ── Hoja de Estilos Principal ─────────────────────────── -->
-  <link rel="stylesheet" href="/styles/styles.css?v=11" />
-  <link rel="stylesheet" href="/styles/sitio-dinamico.css?v=20" />
-  <meta name="theme-color" content="#5BC0EB" />
+  <link rel="stylesheet" href="/styles/styles.css?v=24" />
+  <link rel="stylesheet" href="/styles/sitio-dinamico.css?v=21" />
+  <link rel="stylesheet" href="/styles/inicio-institucional.css?v=3" />
+  <meta name="theme-color" content="#213D63" />
 
   <!-- ── Favicon SVG inline (sin archivo externo) ─────────── -->
   <link rel="icon" href="/img/logo.jpg" type="image/jpeg" />
 </head>
 
-<body>
+<body class="pagina-inicio">
+  <a class="saltar-contenido" href="#main-content">Saltar al contenido</a>
   {{{aviso_demo}}}
 
   <!-- Íconos reutilizables (WhatsApp, Facebook, YouTube) -->
@@ -79,7 +81,7 @@
             <a href="#inicio" class="nav__link nav__link--active" aria-current="page">Inicio</a>
           </li>
           <li class="nav__item">
-            <a href="#carreras" class="nav__link">Carreras</a>
+            <a href="#carreras" class="nav__link">Programas</a>
           </li>
           <li class="nav__item">
             <a href="#requisitos" class="nav__link">Inscripción</a>
@@ -94,7 +96,6 @@
 
         <!-- ── CTA Principal: Matrícula Gratuita ─────────────── -->
         <a href="#consulta" class="btn btn--cta" id="btn-matricula">
-          <span class="btn__icon" aria-hidden="true">✦</span>
           Solicita información
         </a>
       </nav>
@@ -130,7 +131,6 @@
     <section id="inicio" class="section section--hero" aria-labelledby="hero-title">
       <div class="section__container hero__grid">
         <div class="hero__texto">
-          <span class="section__eyebrow">{{inicio_eyebrow}}</span>
           <h1 id="hero-title" class="hero__title">
             {{inicio_titulo}} <span class="section__title-highlight">{{inicio_titulo_destacado}}</span>
           </h1>
@@ -138,13 +138,10 @@
             {{inicio_lead}}
           </p>
           <div class="hero__acciones">
-            <a href="#carreras" class="btn btn--ghost">{{inicio_boton}}</a>
+            <a href="#carreras" class="btn btn--cta">{{inicio_boton}}</a>
+            <a href="#requisitos" class="enlace-editorial">Cómo inscribirte <span aria-hidden="true">→</span></a>
           </div>
-          <ul class="hero__datos">
-            <li><strong data-counter="{{total_carreras}}" data-suffix="">{{total_carreras}}</strong> carreras técnicas</li>
-            <li><strong data-counter="{{total_ciclos}}" data-suffix="">{{total_ciclos}}</strong> ciclos de estudio</li>
-            <li><strong data-counter="100" data-suffix="%">100%</strong> gratuito</li>
-          </ul>
+          <p class="hero__nota">{{inicio_eyebrow}}</p>
         </div>
 
         <!-- Imagen fija del retablo ayacuchano artesanal con las 9 carreras. -->
@@ -152,9 +149,10 @@
           <picture>
             <source srcset="/img/retablo-carreras.webp" type="image/webp">
             <img class="retablo__foto" src="/img/retablo-carreras.jpg" width="1200" height="926"
-              alt="Retablo ayacuchano artesanal abierto, con puertas y copete pintados con flores tradicionales. En su interior, figuras de arcilla representan las nueve carreras: Servicio Básico Gastronómico, Panadería y Estilismo en el nivel superior; Mantenimiento de Casas, Mantenimiento Electrónico, Confección de Prendas, Cuidado del Adulto Mayor, Soporte Técnico y Apoyo Administrativo en el inferior."
+              alt="Retablo ayacuchano que representa los nueve programas de estudio del CETPRO."
               fetchpriority="high" decoding="async">
           </picture>
+          <figcaption>Arte y formación técnica con identidad ayacuchana. Representación referencial.</figcaption>
         </figure>
       </div>
     </section>
@@ -170,13 +168,12 @@
 
         <!-- ── Encabezado de Sección ──────────────────────────────── -->
         <div class="section__header">
-          <span class="section__eyebrow" aria-hidden="true">✦ Oferta Educativa 2026</span>
           <h2 id="carreras-title" class="section__title">
-            Programas de <span class="section__title-highlight">Estudio</span>
+            Programas de estudio
           </h2>
           <p class="section__subtitle">
-            Formación técnica de calidad, completamente gratuita. Dos ciclos de estudio
-            adaptados a tu disponibilidad y objetivos profesionales.
+            Conoce los {{total_carreras}} programas de formación técnica gratuita.
+            Consulta el ciclo, la duración y los requisitos de cada uno.
           </p>
         </div>
 
@@ -184,24 +181,21 @@
         <div class="tabs-container" role="tablist" aria-label="Filtrar programas por ciclo">
 
           <button class="tab tab--active" data-filter="todos"
-            role="tab" aria-selected="true" id="tab-todos">
-            <span class="tab__icon" aria-hidden="true">◈</span>
-            Todos los Programas
+            role="tab" aria-selected="true" aria-controls="carreras-grid" id="tab-todos">
+            Todos los programas
             <span class="tab__count" id="count-todos">{{total_carreras}}</span>
           </button>
 
           <button class="tab" data-filter="auxiliar"
-            role="tab" aria-selected="false" id="tab-auxiliar">
-            <span class="tab__icon" aria-hidden="true">◉</span>
-            Ciclo Auxiliar Técnico
-            <span class="tab__badge">1 Año</span>
+            role="tab" aria-selected="false" aria-controls="carreras-grid" id="tab-auxiliar" tabindex="-1">
+            Auxiliar técnico
+            <span class="tab__badge">1 año</span>
           </button>
 
           <button class="tab" data-filter="tecnico"
-            role="tab" aria-selected="false" id="tab-tecnico">
-            <span class="tab__icon" aria-hidden="true">◈</span>
-            Ciclo Técnico
-            <span class="tab__badge tab__badge--tecnico">2 Años</span>
+            role="tab" aria-selected="false" aria-controls="carreras-grid" id="tab-tecnico" tabindex="-1">
+            Técnico
+            <span class="tab__badge tab__badge--tecnico">2 años</span>
           </button>
 
         </div>
@@ -212,7 +206,7 @@
         </p>
 
         <!-- ── Cuadrícula de Tarjetas ─────────────────────────────── -->
-        <div class="carreras-grid" id="carreras-grid" role="region" aria-label="Programas disponibles">
+        <div class="carreras-grid" id="carreras-grid" role="tabpanel" aria-labelledby="tab-todos" tabindex="0">
           <!-- Programas visibles en la web (contenido.v_programas) -->
           {{{tarjetas}}}
 
@@ -220,7 +214,6 @@
 
         <!-- ── Mensaje de sin resultados ──────────────────────── -->
         <div class="carreras-empty" id="carreras-empty" aria-live="assertive" hidden>
-          <span aria-hidden="true">🔍</span>
           <p>No se encontraron programas para este filtro.</p>
         </div>
 
@@ -253,7 +246,6 @@
 
         <!-- Encabezado del modal -->
         <div class="modal__header">
-          <div class="modal__icon-wrap" id="modal-icon-wrap" aria-hidden="true"></div>
           <div class="modal__header-text">
             <span class="modal__ciclo-badge" id="modal-ciclo-badge"></span>
             <h3 class="modal__title" id="modal-carrera-titulo">Cargando...</h3>
@@ -265,38 +257,29 @@
         <div class="modal__body">
           <p class="modal__descripcion" id="modal-descripcion"></p>
 
-          <div class="modal__section" id="modal-fotos-section" hidden>
-            <h4 class="modal__section-title">
-              <span aria-hidden="true">📷</span> Galería del Taller
-            </h4>
-            <div class="modal__galeria" id="modal-galeria"></div>
-          </div>
-
           <div class="modal__section">
             <h4 class="modal__section-title">
-              <span aria-hidden="true">📋</span> Requisitos (convocatoria vigente)
+              Requisitos de inscripción
             </h4>
             <ul class="modal__lista" id="modal-requisitos" role="list"></ul>
           </div>
 
           <div class="modal__section">
             <h4 class="modal__section-title">
-              <span aria-hidden="true">🕐</span> Turnos con convocatoria vigente
+              Turnos publicados
             </h4>
             <div class="modal__turnos" id="modal-turnos"></div>
           </div>
 
           <!-- Badge Gratuito grande -->
           <div class="modal__gratuito-banner" aria-label="Programa completamente gratuito">
-            <span aria-hidden="true">★</span>
-            <span>Matrícula y enseñanza <strong>100% Gratuita</strong> — Institución Pública</span>
+            <span>Institución pública. Matrícula y enseñanza <strong>gratuitas</strong>.</span>
           </div>
         </div>
 
         <!-- Pie del modal -->
         <div class="modal__footer">
           <a href="#consulta" class="btn btn--cta btn--cta-modal" id="modal-cta-btn">
-            <span class="btn__icon" aria-hidden="true">✦</span>
             Solicitar información
           </a>
           <button class="btn btn--ghost" type="button" id="modal-cerrar-ghost-btn">
@@ -313,7 +296,7 @@
     <!-- Se muestran solo al incorporar fotografías y testimonios reales en CONFIG. -->
     <section id="talleres" class="section" aria-labelledby="talleres-title" hidden>
       <div class="section__container">
-        <div class="section__header"><span class="section__eyebrow">✦ Aprende haciendo</span>
+        <div class="section__header">
           <h2 id="talleres-title" class="section__title">Así se vive en <span class="section__title-highlight">nuestros talleres</span></h2>
         </div>
         <div class="talleres-grid" id="talleres-grid"></div>
@@ -321,7 +304,7 @@
     </section>
     <section id="egresados" class="section" aria-labelledby="egresados-title" hidden>
       <div class="section__container">
-        <div class="section__header"><span class="section__eyebrow">✦ Historias de nuestra comunidad</span>
+        <div class="section__header">
           <h2 id="egresados-title" class="section__title">Egresados que <span class="section__title-highlight">transforman Ayacucho</span></h2>
         </div>
         <div class="testimonios-grid" id="testimonios-grid"></div>
@@ -333,20 +316,19 @@
 
         <!-- ── Encabezado ──────────────────────────────────────── -->
         <div class="section__header">
-          <span class="section__eyebrow" aria-hidden="true">✦ Acceso Gratuito</span>
           <h2 id="requisitos-title" class="section__title">
-            Requisitos e <span class="section__title-highlight">Inscripción</span>
+            Tu inscripción, paso a paso
           </h2>
           <p class="section__subtitle">
-            Todo lo que necesitas saber para unirte a nuestra comunidad educativa.
-            Sin costos, sin barreras.
+            Revisa el programa que te interesa y confirma con Secretaría los documentos,
+            las fechas y el turno disponible. La matrícula es presencial.
           </p>
         </div>
 
         <ol class="matricula-timeline" aria-label="Cómo matricularte">
-          <li><a href="#carreras"><span class="matricula-timeline__numero" aria-hidden="true">1</span><span><strong>Elige tu carrera</strong><small>Explora los {{total_carreras}} programas y encuentra tu vocación.</small></span><span aria-hidden="true">↗</span></a></li>
-          <li><a href="#consulta"><span class="matricula-timeline__numero" aria-hidden="true">2</span><span><strong>Déjanos tu solicitud</strong><small>Secretaría te responde; la matrícula es presencial.</small></span><span aria-hidden="true">↗</span></a></li>
-          <li><a href="#contacto"><span class="matricula-timeline__numero" aria-hidden="true">3</span><span><strong>Inicia tus clases gratis</strong><small>Confirma tu inscripción y horario con secretaría.</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="#carreras"><span class="matricula-timeline__numero" aria-hidden="true">1</span><span><strong>Elige un programa</strong><small>Revisa qué aprenderás y cuánto dura.</small></span></a></li>
+          <li><a href="#consulta"><span class="matricula-timeline__numero" aria-hidden="true">2</span><span><strong>Consulta a Secretaría</strong><small>Confirma los requisitos y el turno de tu interés.</small></span></a></li>
+          <li><a href="#contacto"><span class="matricula-timeline__numero" aria-hidden="true">3</span><span><strong>Acércate al CETPRO</strong><small>Presenta tus documentos y realiza tu matrícula.</small></span></a></li>
         </ol>
 
         <!-- ── Layout de dos columnas (acordeón + formulario) ── -->
@@ -354,7 +336,7 @@
 
           <!-- ────── COLUMNA IZQUIERDA: Acordeón FAQ ────────── -->
           <div class="faq-column">
-            <h3 class="faq-column__title">Preguntas Frecuentes</h3>
+            <h3 class="faq-column__title">Preguntas frecuentes</h3>
 
             <div class="accordion" id="faq-accordion" role="list">
 
@@ -379,7 +361,6 @@
                   <div class="accordion__content">
                     <p>La edad mínima de ingreso es <strong>14 años cumplidos</strong> para el Ciclo Auxiliar Técnico. Para el Ciclo Técnico (2 años) se requiere mínimo <strong>16 años</strong>. No hay límite de edad máxima — ¡nunca es tarde para aprender!</p>
                     <div class="faq-highlight">
-                      <span aria-hidden="true">ℹ️</span>
                       Menores de 18 años deben presentar autorización firmada por padre o tutor.
                     </div>
                   </div>
@@ -407,7 +388,6 @@
                   <div class="accordion__content">
                     <p><strong>Sí, completamente gratuita.</strong> El CETPRO Joaquín López Antay es una institución educativa pública dependiente del Ministerio de Educación del Perú. No se cobra matrícula, pensión mensual ni ningún tipo de cuota.</p>
                     <div class="faq-highlight faq-highlight--gold">
-                      <span aria-hidden="true">★</span>
                       Solo debes cubrir el costo de tus materiales de práctica personales, según la especialidad.
                     </div>
                   </div>
@@ -504,8 +484,8 @@
                   <div class="accordion__content">
                     <p>¡Por supuesto! Ofrecemos <strong>dos turnos de estudio</strong> para adaptarnos a tu rutina:</p>
                     <div class="faq-turnos">
-                      <span class="turno-chip">🌅 Mañana (7:30 – 12:30)</span>
-                      <span class="turno-chip">☀️ Tarde (14:00 – 18:45)</span>
+                      <span class="turno-chip">Mañana (7:30 – 12:30)</span>
+                      <span class="turno-chip">Tarde (14:00 – 18:45)</span>
                     </div>
                     <p style="margin-top:0.75rem">Consulta disponibilidad de turnos para tu carrera de interés en secretaría.</p>
                   </div>
@@ -533,12 +513,11 @@
       <div class="section__container">
 
         <div class="section__header">
-          <span class="section__eyebrow" aria-hidden="true">✦ Novedades</span>
           <h2 id="redes-title" class="section__title">
-            Mira lo que <span class="section__title-highlight">hacemos</span>
+            Nuestra comunidad
           </h2>
           <p class="section__subtitle">
-            Publicaciones, fotos de nuestros estudiantes y videos de los talleres. Síguenos para no perderte los anuncios de matrícula.
+            Sigue las publicaciones del CETPRO: actividades, talleres y anuncios de matrícula.
           </p>
         </div>
 
@@ -591,7 +570,6 @@
       <div class="section__container">
 
         <div class="section__header">
-          <span class="section__eyebrow" aria-hidden="true">✦ Estamos Aquí</span>
           <h2 id="contacto-title" class="section__title">
             Encuéntranos en <span class="section__title-highlight">Ayacucho</span>
           </h2>
@@ -607,7 +585,6 @@
         <!-- ── Solicitud de información: se deposita con contenido.depositar_solicitud ── -->
         <div class="consulta" id="consulta">
           <div class="consulta__intro">
-            <span class="section__eyebrow" aria-hidden="true">✦ ¿Tienes dudas?</span>
             <h3 class="consulta__titulo">Solicita información</h3>
             <p>Déjanos tu correo y celular y Secretaría se comunicará contigo. No pedimos tu DNI.
               Este formulario es para personas <strong>desde los 14 años</strong>.</p>
@@ -678,21 +655,6 @@
        ============================================================ -->
   <footer class="footer" id="footer" role="contentinfo">
 
-    <!-- Barra decorativa floral superior -->
-    <div class="footer__floral-bar" aria-hidden="true">
-      <svg class="footer__floral-svg" viewBox="0 0 1440 24" fill="none" preserveAspectRatio="none">
-        <path d="M0 12 Q180 0 360 12 Q540 24 720 12 Q900 0 1080 12 Q1260 24 1440 12 L1440 24 L0 24Z"
-          fill="url(#floral-grad)"/>
-        <defs>
-          <linearGradient id="floral-grad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#5BC0EB"/>
-            <stop offset="50%" stop-color="#EC6E17"/>
-            <stop offset="100%" stop-color="#F9BB23"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
-
     <div class="footer__body">
       <div class="footer__container">
 
@@ -706,8 +668,7 @@
             </div>
           </a>
           <p class="footer__tagline">
-            Formando profesionales técnicos con identidad ayacuchana desde hace décadas.
-            Educación pública, gratuita y de calidad.
+            Formación técnico-productiva pública y gratuita en Ayacucho.
           </p>
           <!-- Enlaces a redes (contenido.v_enlaces) -->
           {{{botones_redes}}}
@@ -716,7 +677,6 @@
         <!-- ── Columna 2: Navegación rápida ── -->
         <nav class="footer__nav-col" aria-label="Navegación del pie de página">
           <h3 class="footer__col-title">
-            <span class="footer__col-title-accent" aria-hidden="true">✦</span>
             Navegación
           </h3>
           <ul class="footer__nav-list" role="list">
@@ -730,7 +690,6 @@
         <!-- ── Columna 3: Carreras rápidas ── -->
         <div class="footer__carreras-col">
           <h3 class="footer__col-title">
-            <span class="footer__col-title-accent" aria-hidden="true">✦</span>
             Carreras
           </h3>
           <ul class="footer__nav-list" role="list">
@@ -743,7 +702,6 @@
         <!-- ── Columna 4: Contacto ── -->
         <address class="footer__contact-col" aria-label="Información de contacto">
           <h3 class="footer__col-title">
-            <span class="footer__col-title-accent" aria-hidden="true">✦</span>
             Contacto
           </h3>
           <ul class="footer__contact-list" role="list">{{{contacto_pie}}}
@@ -763,7 +721,6 @@
         </p>
         <p class="footer__credits">
           Diseño Web: Servicio Social — Ingeniería de Sistemas
-          <span aria-hidden="true"> · 🌸</span>
         </p>
       </div>
     </div>
@@ -779,7 +736,7 @@
 
   <!-- ── JavaScript Principal ──────────────────────────────────── -->
   {{{datos_sitio}}}
-  <script src="/components/main.js?v=20" defer></script>
+  <script src="/components/main.js?v=30" defer></script>
   <script src="/components/consulta.js?v=20" defer></script>
 
 </body>

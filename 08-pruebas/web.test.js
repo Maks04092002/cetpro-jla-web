@@ -18,6 +18,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { app } = require('../06-implementacion/backend/server');
 const render = require('../06-implementacion/backend/utils/render');
+const datosFuente = require('../06-implementacion/backend/datos');
 
 const PROG = '00000000-0000-4000-8000-000000000008'; // Soporte Técnico (demo)
 const TURNO = '00000000-0000-4000-9000-000000000001';
@@ -69,6 +70,31 @@ test('la portada muestra programas, convocatorias y el aviso vigente', async () 
   assert.doesNotMatch(html, /\{\{/);           // ninguna variable sin reemplazar
   assert.doesNotMatch(html, /href="tel:/);      // los contactos son texto
   assert.match(html, /name="consentimiento" type="checkbox" required>/); // sin «checked»
+});
+
+test('los nueve programas tienen sus imágenes y las fotografías publicadas tienen prioridad', async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  const bloque = html.match(/<script id="datos-sitio" type="application\/json">([^<]+)<\/script>/);
+  assert.ok(bloque);
+  const programas = Object.values(JSON.parse(bloque[1]).especialidades);
+  assert.equal(programas.length, 9);
+  assert.equal(new Set(programas.map(p => p.imagen)).size, 9);
+  assert.ok(programas.every(p => p.imagenReferencial && p.imagen.startsWith('/img/programas/')));
+  for (const programa of programas) {
+    const respuesta = await fetch(`${base}${programa.imagen}`, { method: 'HEAD' });
+    assert.equal(respuesta.status, 200, programa.imagen);
+    assert.match(respuesta.headers.get('content-type'), /^image\/webp/);
+  }
+
+  const datos = structuredClone(await datosFuente.datos());
+  datos.programas[0].imagen_clave = 'programas/oficial.webp';
+  datos.programas[1].nombre = 'Programa nuevo sin imagen';
+  const pagina = render.paginaInicio(datos, 'postgres');
+  const json = pagina.match(/<script id="datos-sitio" type="application\/json">([^<]+)<\/script>/);
+  const modificados = JSON.parse(json[1]).especialidades;
+  assert.equal(modificados[datos.programas[0].uid].imagen, 'https://imagenes.example.test/programas/oficial.webp');
+  assert.equal(modificados[datos.programas[0].uid].imagenReferencial, false);
+  assert.equal(modificados[datos.programas[1].uid].imagen, '');
 });
 
 test('solicitud válida → 201', async () => {
