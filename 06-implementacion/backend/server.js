@@ -15,6 +15,7 @@ const express = require('express');
 const config = require('./utils/config');
 const datos  = require('./datos');
 const render = require('./utils/render');
+const youtube = require('./utils/youtube');
 
 const app = express();
 const RUTA = (...p) => path.join(config.raiz, ...p);
@@ -29,7 +30,7 @@ const CSP = [
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  `img-src 'self' data:${config.modoDemo ? ' blob:' : ''}${origenImagenes ? ' ' + origenImagenes : ''}`,
+  `img-src 'self' data: https://i.ytimg.com${config.modoDemo ? ' blob:' : ''}${origenImagenes ? ' ' + origenImagenes : ''}`,
   'frame-src https://www.facebook.com https://www.youtube-nocookie.com',
   "connect-src 'self'",
   "object-src 'none'",
@@ -76,6 +77,17 @@ if (config.modoDemo) {
 app.use(express.json({ limit: '10kb' }));
 
 /* ── API pública ─────────────────────────────────────────────── */
+app.get('/api/youtube/ultimo', async (req, res) => {
+  try {
+    const sitio = await datos.datos();
+    const enlace = sitio.enlaces.find(e => /^https:\/\/(?:www\.)?youtube\.com\/channel\/UC[A-Za-z0-9_-]{22}\/?(?:\?.*)?$/.test(e.direccion));
+    const canal = process.env.YOUTUBE_CHANNEL_ID || enlace?.direccion.match(/\/channel\/(UC[A-Za-z0-9_-]{22})/)?.[1] || youtube.CANAL_PREDETERMINADO;
+    const video = await youtube.ultimoVideo(canal);
+    res.set('Cache-Control', 'public, max-age=300').json({ video });
+  } catch {
+    res.status(503).set('Cache-Control', 'no-store').json({ video: null });
+  }
+});
 app.use('/api', require('./api/publico'));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }));
 

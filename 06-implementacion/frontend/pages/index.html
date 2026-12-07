@@ -38,7 +38,7 @@
   <!-- ── Hoja de Estilos Principal ─────────────────────────── -->
   <link rel="stylesheet" href="/styles/styles.css?v=24" />
   <link rel="stylesheet" href="/styles/sitio-dinamico.css?v=21" />
-  <link rel="stylesheet" href="/styles/inicio-institucional.css?v=3" />
+  <link rel="stylesheet" href="/styles/inicio-institucional.css?v=10" />
   <meta name="theme-color" content="#213D63" />
 
   <!-- ── Favicon SVG inline (sin archivo externo) ─────────── -->
@@ -126,14 +126,13 @@
   <main id="main-content" role="main">
 
     <!-- ============================================================
-         HERO: retablo ayacuchano con las 9 carreras (imagen fija)
+         HERO: programas de estudio y acceso a sus detalles
          ============================================================ -->
-    <section id="inicio" class="section section--hero" aria-labelledby="hero-title">
+    <section id="inicio" class="section section--hero {{hero_clase}}" aria-labelledby="hero-title">
       <div class="section__container hero__grid">
         <div class="hero__texto">
-          <h1 id="hero-title" class="hero__title">
-            {{inicio_titulo}} <span class="section__title-highlight">{{inicio_titulo_destacado}}</span>
-          </h1>
+          <p class="hero__etiqueta">{{inicio_eyebrow}}</p>
+          <h1 id="hero-title" class="hero__title">{{{hero_titulo}}}</h1>
           <p class="hero__lead">
             {{inicio_lead}}
           </p>
@@ -141,20 +140,27 @@
             <a href="#carreras" class="btn btn--cta">{{inicio_boton}}</a>
             <a href="#requisitos" class="enlace-editorial">Cómo inscribirte <span aria-hidden="true">→</span></a>
           </div>
-          <p class="hero__nota">{{inicio_eyebrow}}</p>
+          <ul class="hero__indicadores" aria-label="Nuestra oferta educativa">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M6 10v6c3 3 9 3 12 0v-6M21 8v8"/></svg>
+              <strong>{{total_carreras}}</strong><span>carreras técnicas</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1V4Z"/><path d="M6 8h3M6 12h3M15 8h3M15 12h3"/></svg>
+              <strong>{{total_ciclos}}</strong><span>ciclos de estudio</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="m9 10 2 2 4-4M8 16l-1 6 5-3 5 3-1-6"/></svg>
+              <strong>100%</strong><span>gratuito</span>
+            </li>
+          </ul>
         </div>
-
-        <!-- Imagen fija del retablo ayacuchano artesanal con las 9 carreras. -->
-        <figure class="retablo" id="retablo">
-          <picture>
-            <source srcset="/img/retablo-carreras.webp" type="image/webp">
-            <img class="retablo__foto" src="/img/retablo-carreras.jpg" width="1200" height="926"
-              alt="Retablo ayacuchano que representa los nueve programas de estudio del CETPRO."
-              fetchpriority="high" decoding="async">
-          </picture>
-          <figcaption>Arte y formación técnica con identidad ayacuchana. Representación referencial.</figcaption>
-        </figure>
+        {{{hero_carrusel}}}
       </div>
+      <svg class="hero__onda" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 44C280-12 470 8 720 55s440 58 720-17v72H0Z" fill="#9EC9F5"/>
+        <path d="M0 68C280 10 470 33 720 75s440 45 720-15v50H0Z" fill="#345F99"/>
+      </svg>
     </section>
 
     <!-- Imágenes de inicio publicadas por el administrador de contenidos (contenido.v_imagenes_inicio) -->
@@ -523,21 +529,27 @@
 
         <div class="redes-grid">
 
-          <!-- Facebook: publicaciones recientes -->
+          <!-- Facebook: acceso a los reels de la página institucional -->
           <article class="red-card red-card--fb" data-red-contenedor>
             <header class="red-card__header">
               <span class="red-card__logo" aria-hidden="true"><svg><use href="#i-fb"/></svg></span>
               <div>
                 <h3 class="red-card__title">Facebook</h3>
-                <p class="red-card__sub">Publicaciones y anuncios</p>
+                <p class="red-card__sub">Videos y actividades</p>
               </div>
             </header>
-            <div class="red-card__media" id="fb-embed">
-              <!-- JS inserta aquí las últimas publicaciones de la página -->
-              <p class="red-card__placeholder">Cargando publicaciones…</p>
-            </div>
-            <a class="red-card__btn" data-red="facebook" href="https://www.facebook.com/joaquin.lopezantay" target="_blank" rel="noopener noreferrer">
-              Ver todas las publicaciones →
+            <a class="video-reciente video-reciente--facebook" data-red="facebook-reels" href="https://www.facebook.com/joaquin.lopezantay/reels/" target="_blank" rel="noopener noreferrer" aria-label="Ver los reels del CETPRO en Facebook, se abre en una nueva pestaña">
+              <span class="video-reciente__portada video-reciente__portada--facebook">
+                <img src="/img/logo.jpg" alt="" width="180" height="180" loading="lazy" />
+                <span class="video-reciente__play" aria-hidden="true"></span>
+              </span>
+              <span class="video-reciente__contenido">
+                <strong>Reels del CETPRO Joaquín López Antay</strong>
+                <span class="video-reciente__subtitulo">Conoce nuestras actividades en Facebook</span>
+              </span>
+            </a>
+            <a class="red-card__btn" data-red="facebook-reels" href="https://www.facebook.com/joaquin.lopezantay/reels/" target="_blank" rel="noopener noreferrer">
+              Ver reels en Facebook →
             </a>
           </article>
 
@@ -550,11 +562,10 @@
                 <p class="red-card__sub">Videos de talleres y ferias</p>
               </div>
             </header>
-            <div class="red-card__media red-card__media--video" id="yt-embed" hidden>
-              <!-- JS inserta aquí el video destacado -->
-              
+            <div class="red-card__youtube" id="yt-embed" aria-live="polite">
+              <p class="red-card__estado">Consulta nuestros videos en YouTube.</p>
             </div>
-            <a class="red-card__btn" data-red="youtube" href="https://www.youtube.com/channel/UCECSHifrlczh9HVelccs7hQ" target="_blank" rel="noopener noreferrer">
+            <a class="red-card__btn" data-red="youtube-videos" href="https://www.youtube.com/@CETPROJOAQUINLOPEZANTAY/videos" target="_blank" rel="noopener noreferrer">
               Ver todos los videos →
             </a>
           </article>
@@ -729,14 +740,15 @@
 
   <!-- ── Botón flotante de WhatsApp: solo si hay un enlace https://wa.me/... en contenido.v_enlaces ── -->
   <a class="wa-flotante" data-red="whatsapp" href="#" target="_blank" rel="noopener noreferrer"
-    aria-label="Escríbenos por WhatsApp">
+    aria-label="¿Consultas? Escríbenos por WhatsApp">
     <svg aria-hidden="true"><use href="#i-wa"/></svg>
     <span class="wa-flotante__texto">¿Consultas?</span>
   </a>
 
   <!-- ── JavaScript Principal ──────────────────────────────────── -->
   {{{datos_sitio}}}
-  <script src="/components/main.js?v=30" defer></script>
+  <script src="/components/main.js?v=34" defer></script>
+  <script src="/components/hero.js?v=1" defer></script>
   <script src="/components/consulta.js?v=20" defer></script>
 
 </body>

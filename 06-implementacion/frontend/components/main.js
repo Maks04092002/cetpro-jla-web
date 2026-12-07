@@ -864,7 +864,7 @@ const FotosCarreras = (() => {
 
 /* ─── MÓDULO 13: REDES SOCIALES ──────────────────────────────── */
 // Aplica los enlaces de CONFIG a todo elemento con [data-red] y carga
-// las publicaciones de Facebook y el video de YouTube al acercarse a la sección.
+// el video de YouTube al acercarse a la sección.
 const Redes = (() => {
 
   const enlaces = {
@@ -873,27 +873,59 @@ const Redes = (() => {
     youtube:  CONFIG.youtube,
   };
 
-  const cargarFacebook = () => {
-    const cont = document.getElementById('fb-embed');
-    if (!cont || !CONFIG.facebook) return;
-    // El plugin de Facebook acepta anchos de 180 a 500 px
-    const ancho = Math.round(Math.min(500, Math.max(180, cont.clientWidth)));
-    const alto  = Math.max(300, cont.clientHeight || 420);
-    const src = 'https://www.facebook.com/plugins/page.php?' + new URLSearchParams({
-      href: CONFIG.facebook, tabs: 'timeline', width: ancho, height: alto,
-      small_header: 'true', adapt_container_width: 'true', hide_cover: 'false', show_facepile: 'false',
-    });
-    cont.innerHTML = `<iframe src="${src}" width="${ancho}" height="${alto}" title="Publicaciones recientes del CETPRO en Facebook"
-      style="border:none;overflow:hidden" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>`;
+  // La sección de reels tiene un enlace propio.
+  const enlaceReels = (direccion) => {
+    try {
+      const url = new URL(direccion);
+      if (url.protocol !== 'https:' || !/(^|\.)facebook\.com$/i.test(url.hostname)) return '';
+      url.pathname = url.pathname.replace(/\/+$/, '').replace(/\/reels$/i, '') + '/reels/';
+      url.search = '';
+      url.hash = '';
+      return url.toString();
+    } catch { return ''; }
   };
+  enlaces['facebook-reels'] = enlaceReels(CONFIG.facebook);
+  enlaces['youtube-videos'] = CONFIG.youtube && /UCECSHifrlczh9HVelccs7hQ|@CETPROJOAQUINLOPEZANTAY/i.test(CONFIG.youtube)
+    ? 'https://www.youtube.com/@CETPROJOAQUINLOPEZANTAY/videos' : CONFIG.youtube;
 
-  const cargarYouTube = () => {
+  const cargarYouTube = async () => {
     const cont = document.getElementById('yt-embed');
-    if (!cont || !CONFIG.youtubeVideo) return;
-    cont.hidden = false;
-    cont.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtubeVideo)}"
-      title="Video destacado del CETPRO" loading="lazy" allowfullscreen
-      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+    if (!cont || !CONFIG.youtube) return;
+    try {
+      const respuesta = await fetch('/api/youtube/ultimo', { signal: AbortSignal.timeout(10000) });
+      if (!respuesta.ok) throw new Error('Video no disponible');
+      const { video } = await respuesta.json();
+      if (!video || !/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.titulo || Number.isNaN(Date.parse(video.fecha))) throw new Error('Sin video');
+      const enlace = document.createElement('a');
+      enlace.className = 'video-reciente';
+      enlace.href = `https://www.youtube.com/watch?v=${video.id}`;
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      const imagen = document.createElement('img');
+      imagen.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+      imagen.alt = '';
+      imagen.loading = 'lazy';
+      imagen.width = 480;
+      imagen.height = 360;
+      const portada = document.createElement('span');
+      portada.className = 'video-reciente__portada';
+      const play = document.createElement('span');
+      play.className = 'video-reciente__play';
+      play.setAttribute('aria-hidden', 'true');
+      portada.append(imagen, play);
+      const contenido = document.createElement('span');
+      contenido.className = 'video-reciente__contenido';
+      const titulo = document.createElement('strong');
+      titulo.textContent = video.titulo;
+      const fecha = document.createElement('time');
+      fecha.dateTime = video.fecha;
+      fecha.textContent = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'America/Lima' }).format(new Date(video.fecha));
+      contenido.append(titulo, fecha);
+      enlace.append(portada, contenido);
+      cont.replaceChildren(enlace);
+    } catch {
+      cont.querySelector('.red-card__estado').textContent = 'No pudimos cargar el último video. Visita nuestro canal para ver las novedades.';
+    }
   };
 
   const init = () => {
@@ -905,7 +937,7 @@ const Redes = (() => {
 
     const seccion = document.getElementById('redes');
     if (!seccion) return;
-    const cargar = () => { cargarFacebook(); cargarYouTube(); };
+    const cargar = () => { cargarYouTube(); };
 
     // Cargar los contenidos externos solo cuando el visitante se acerca
     if ('IntersectionObserver' in window) {

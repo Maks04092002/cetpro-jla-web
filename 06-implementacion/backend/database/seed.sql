@@ -31,7 +31,7 @@ INSERT INTO configuracion (clave, valor) VALUES
 ('horario_dias', 'Lunes a Viernes'),
 ('horario_manana', '8:00 a.m. – 1:00 p.m.'),
 ('horario_tarde', '2:00 p.m. – 5:00 p.m.'),
-('whatsapp', '51900000000'),
+('whatsapp', '51987496495'),
 ('facebook', 'https://www.facebook.com/joaquin.lopezantay'),
 ('youtube', 'https://www.youtube.com/channel/UCECSHifrlczh9HVelccs7hQ'),
 ('youtube_video', ''),

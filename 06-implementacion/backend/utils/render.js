@@ -152,6 +152,64 @@ function tarjetaPrograma(p) {
           </article>`;
 }
 
+/** Título administrable con un único énfasis visual, siempre escapado. */
+function tituloHero(inicio) {
+  const titulo = `${inicio?.titulo || 'Aprende un oficio y'} ${inicio?.titulo_destacado || 'construye tu futuro'}`
+    .replace(/\s+/g, ' ').trim();
+  const enfasis = /oficio\s+y\s+construye\s+tu/i.exec(titulo);
+  if (!enfasis) return esc(titulo);
+  return `${esc(titulo.slice(0, enfasis.index))}<span class="hero__title-highlight">${esc(enfasis[0])}</span>${esc(titulo.slice(enfasis.index + enfasis[0].length))}`;
+}
+
+/** La portada y el catálogo utilizan las mismas imágenes y los mismos UID. */
+function carruselProgramas(programas) {
+  const visibles = programas.filter(p => p.imagen);
+  if (!visibles.length) return '';
+  const total = visibles.length;
+  const diapositivas = visibles.map((p, i) => `
+          <figure class="hero-carrusel__slide" data-hero-slide data-programa="${esc(p.uid)}"
+            role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${total}: ${esc(p.nombre)}"${i ? ' hidden' : ''}>
+            <img class="hero-carrusel__imagen" src="${esc(p.imagen)}" alt="" width="960" height="600"
+              loading="${i ? 'lazy' : 'eager'}"${i ? '' : ' fetchpriority="high"'} decoding="async">
+            <figcaption class="hero-carrusel__panel">
+              <div class="hero-carrusel__contenido">
+                <h2 class="hero-carrusel__titulo">${esc(p.nombre)}</h2>
+                <p class="hero-carrusel__descripcion">${esc(p.descripcion_corta || p.descripcion)}</p>
+              </div>
+              <button type="button" class="btn hero-carrusel__detalle" data-hero-detalle data-carrera="${esc(p.uid)}"
+                aria-label="Conocer especialidad: ${esc(p.nombre)}">
+                Conocer especialidad
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </figcaption>
+          </figure>`).join('');
+  const controles = total > 1 ? `
+        <div class="hero-carrusel__controles" hidden>
+          <button type="button" class="hero-carrusel__control hero-carrusel__control--anterior" data-hero-anterior
+            aria-label="Programa anterior" aria-controls="hero-carrusel-slides">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="hero-carrusel__control hero-carrusel__control--siguiente" data-hero-siguiente
+            aria-label="Programa siguiente" aria-controls="hero-carrusel-slides">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>` : '';
+  const puntos = total > 1 ? `
+          <div class="hero-carrusel__puntos" role="group" aria-label="Elegir programa" hidden>
+            ${visibles.map((p, i) => `<button type="button" class="hero-carrusel__punto" data-hero-ir="${i}" aria-pressed="${i === 0}" aria-controls="hero-carrusel-slides" aria-label="Ver ${esc(p.nombre)} (${i + 1} de ${total})"><span aria-hidden="true"></span></button>`).join('\n            ')}
+          </div>` : '';
+  return `
+      <div id="hero-carrusel" class="hero-carrusel" role="region" aria-roledescription="carrusel"
+        aria-label="Programas de estudio destacados" tabindex="0">
+        <div id="hero-carrusel-slides" class="hero-carrusel__slides">${diapositivas}
+        </div>${controles}
+        <div class="hero-carrusel__pie">${puntos}
+          <span class="hero-carrusel__indice" data-hero-indice aria-hidden="true">1 / ${total}</span>
+        </div>
+        <p class="hero-carrusel__estado" data-hero-estado aria-live="polite" aria-atomic="true">Programa 1 de ${total}: ${esc(visibles[0].nombre)}</p>
+      </div>`;
+}
+
 /* ── Convocatorias confirmadas (contenido.v_convocatorias) ───── */
 function seccionConvocatorias(lista) {
   if (!lista.length) return '';
@@ -345,7 +403,10 @@ function paginaInicio(d, modo) {
   const formularioActivo = Boolean(d.aviso && programas.length && d.turnos.length);
   return plantilla(leerPagina('index.html'), {
     ...varsComunes(d, modo),
-    inicio_eyebrow: (d.inicio?.eyebrow || 'Educación técnica pública · Ayacucho').replace(/^\s*✦\s*/, ''),
+    inicio_eyebrow: (d.inicio?.eyebrow || 'Educación técnica pública · Ayacucho').replace(/^\s*✦\s*/, '').replace(/\s*[·•]\s*/g, ' • '),
+    hero_titulo: tituloHero(d.inicio),
+    hero_carrusel: carruselProgramas(programas),
+    hero_clase: programas.some(p => p.imagen) ? '' : 'hero--solo',
     inicio_titulo: d.inicio?.titulo || 'Aprende un oficio y',
     inicio_titulo_destacado: d.inicio?.titulo_destacado || 'construye tu futuro',
     inicio_lead: d.inicio?.lead || 'Formación técnico-productiva gratuita con la tradición del maestro Joaquín López Antay: arte, técnica y progreso para nuestra región.',
