@@ -66,9 +66,9 @@ const DATOS = {
   imagenesInicio: [],
   contactos: [
     { uid: 'd1', etiqueta: 'Dirección', valor: 'Jr. Bellido N.° 771, Ayacucho', orden: 1 },
-    { uid: 'd2', etiqueta: 'Teléfono fijo — Secretaría', valor: '(066) 402-682', orden: 2 },
-    { uid: 'd3', etiqueta: 'Celular — Dirección', valor: '931 410 702', orden: 3 },
-    { uid: 'd4', etiqueta: 'Horario de atención', valor: 'Lunes a viernes, 8:00 a.m. – 1:00 p.m. y 2:00 p.m. – 5:00 p.m.', orden: 4 },
+    { uid: 'd2', etiqueta: 'Teléfono de Secretaría', valor: '(066) 402-682', orden: 2 },
+    { uid: 'd3', etiqueta: 'Celular de Dirección', valor: '931 410 702', orden: 3 },
+    { uid: 'd4', etiqueta: 'Horario de atención', valor: 'Lunes a viernes, 8:00 a.m. a 1:00 p.m. y 2:00 p.m. a 5:00 p.m.', orden: 4 },
   ],
   enlaces: [
     { uid: 'e1', etiqueta: 'Facebook', direccion: 'https://www.facebook.com/joaquin.lopezantay', icono_clave: null, icono_texto_alternativo: 'Facebook', orden: 1 },

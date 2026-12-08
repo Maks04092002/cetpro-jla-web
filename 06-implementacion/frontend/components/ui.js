@@ -32,7 +32,7 @@ export const ico = (nombre, tam) => crudo(icono(nombre, tam));
 /* ── Fechas ──────────────────────────────────────────────────── */
 const MESES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'set.', 'oct.', 'nov.', 'dic.'];
 export function fecha(iso, conHora = false) {
-  if (!iso) return '—';
+  if (!iso) return 'Sin fecha';
   const [f, h = ''] = iso.split(/[ T]/);
   const [a, m, d] = f.split('-').map(Number);
   return `${d} ${MESES[m - 1]} ${a}${conHora && h ? ' · ' + h.slice(0, 5) : ''}`;

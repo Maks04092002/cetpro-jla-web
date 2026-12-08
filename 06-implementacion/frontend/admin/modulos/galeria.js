@@ -22,7 +22,7 @@ export async function render(cont, ctx) {
         </label>
         <div class="subida__datos">
           ${campo({ etiqueta: 'Título (opcional)', nombre: 'titulo', max: 120, placeholder: 'Ej.: Práctica de soldadura' })}
-          ${campo({ etiqueta: 'Carrera', nombre: 'especialidad_id', tipo: 'select', valor: '', opciones: [['', '— General —'], ...especialidades.map(e => [e.id, e.nombre])] })}
+          ${campo({ etiqueta: 'Carrera', nombre: 'especialidad_id', tipo: 'select', valor: '', opciones: [['', 'General'], ...especialidades.map(e => [e.id, e.nombre])] })}
           <button type="submit" class="btn btn--pri" disabled>${ico('subir', 18)} Subir fotos</button>
         </div>
       </form>
@@ -124,7 +124,7 @@ function pintarRejilla(cont) {
         <img class="modal__imagen" src="${f.archivo}" alt="">
         <form id="form-foto" class="formulario formulario--una" novalidate>
           ${campo({ etiqueta: 'Título', nombre: 'titulo', valor: f.titulo, max: 120 })}
-          ${campo({ etiqueta: 'Carrera', nombre: 'especialidad_id', tipo: 'select', valor: f.especialidad_id ?? '', opciones: [['', '— General —'], ...especialidades.map(e => [e.id, e.nombre])] })}
+          ${campo({ etiqueta: 'Carrera', nombre: 'especialidad_id', tipo: 'select', valor: f.especialidad_id ?? '', opciones: [['', 'General'], ...especialidades.map(e => [e.id, e.nombre])] })}
         </form>`,
       pie: html`<button type="button" class="btn btn--sec" data-cerrar>Cancelar</button>
                 <button type="submit" form="form-foto" class="btn btn--pri">Guardar</button>`,

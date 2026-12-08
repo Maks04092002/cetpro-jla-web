@@ -5,11 +5,11 @@
    ================================================================ */
 
 :root {
-  --noche:       #213D63;
+  --noche:       #152F50;
   --noche-2:     #2C4B75;
-  --azul:        #345F99;
-  --azul-osc:    #213D63;
-  --azul-claro:  #EAF0F7;
+  --azul:        #0B63CE;
+  --azul-osc:    #152F50;
+  --azul-claro:  #E6F0FA;
   --verde:       #1A9A55;
   --verde-claro: #DDF6E7;
   --morado:      #7B4FD6;
@@ -19,13 +19,13 @@
   --rojo-claro:  #FDE7E7;
   --amarillo:    #E4B438;
 
-  --fondo:       #FAF8F3;
+  --fondo:       #F4F9FF;
   --superficie:  #FFFFFF;
   --borde:       #D7E0EB;
   --borde-2:     #C9D5E3;
-  --texto:       #233348;
-  --texto-2:     #536479;
-  --texto-3:     #63738A;
+  --texto:       #152F50;
+  --texto-2:     #435C78;
+  --texto-3:     #526A83;
 
   --radio:       14px;
   --radio-sm:    9px;
@@ -106,7 +106,7 @@ p { margin: 0; }
 .lateral {
   position: fixed; inset: 0 auto 0 0; z-index: 40; width: var(--lateral);
   display: flex; flex-direction: column; padding: 18px 14px;
-  background: linear-gradient(180deg, var(--noche) 0%, #213D63 100%); color: #C7D5E4;
+  background: var(--noche); color: #C7D5E4;
 }
 .lateral::after { /* franja del retablo */
   content: ''; position: absolute; inset: 0 0 auto; height: 4px;
@@ -339,12 +339,12 @@ p { margin: 0; }
 /* ── Editor de portada ────────────────────────────────────────── */
 .rejilla-editor { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
 .vista-previa { position: sticky; top: 96px; }
-.hero-previa { padding: 26px; border-radius: 12px; margin-bottom: 14px; background: linear-gradient(160deg, #FAF8F3 0%, #EAF0F7 100%); border: 1px solid var(--borde); }
+.hero-previa { padding: 26px; border-radius: 12px; margin-bottom: 14px; background: linear-gradient(160deg, #FFFFFF 0%, #E6F0FA 100%); border: 1px solid var(--borde); }
 .hero-previa__eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #866316; }
-.hero-previa__titulo { margin: 10px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--noche); }
-.hero-previa__titulo mark { background: none; color: #345F99; }
+.hero-previa__titulo { margin: 10px 0; font-family: var(--fuente); font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--noche); }
+.hero-previa__titulo mark { background: none; color: var(--azul); }
 .hero-previa__lead { color: var(--texto-2); font-size: 15px; line-height: 1.6; }
-.hero-previa__boton { display: inline-block; margin-top: 16px; padding: 10px 20px; border: 2px solid #345F99; border-radius: 999px; color: #345F99; font-weight: 600; font-size: 14px; }
+.hero-previa__boton { display: inline-block; margin-top: 16px; padding: 10px 20px; border: 2px solid var(--azul); border-radius: 999px; color: var(--azul); font-weight: 600; font-size: 14px; }
 .hero-previa__boton:empty, .hero-previa__eyebrow:empty { display: none; }
 
 /* ── Noticias (panel) ─────────────────────────────────────────── */
@@ -440,7 +440,7 @@ p { margin: 0; }
 .login__marca img { border-radius: 50%; background: #fff; padding: 3px; }
 .login__marca span { display: grid; color: #B9CBDD; font-size: 14px; }
 .login__marca strong { color: #fff; font-size: 20px; }
-.login__frase { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2; max-width: 460px; }
+.login__frase { font-family: var(--fuente); font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2; max-width: 460px; }
 .login__pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 18px; color: #C7D5E4; font-size: 14px; }
 .login__pasos li { display: flex; align-items: center; gap: 8px; }
 .login__pasos span { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-weight: 700; font-size: 13px; }

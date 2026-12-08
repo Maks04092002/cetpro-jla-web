@@ -12,11 +12,11 @@
    ──────────────────────────────────────────────────────────────── */
 :root {
   /* ── Colores institucionales ── */
-  --color-primary:       #345F99;   /* Acciones y enlaces */
-  --color-primary-dark:  #213D63;   /* Azul marino del sistema académico */
+  --color-primary:       #0B63CE;   /* Acciones y enlaces de la portada */
+  --color-primary-dark:  #152F50;   /* Azul marino institucional */
   --color-primary-mid:   #2C4B75;
-  --color-primary-light: #EAF0F7;
-  --color-sky:           #345F99;
+  --color-primary-light: #E6F0FA;
+  --color-sky:           #0B63CE;
   --color-baby:          #426FA8;
   --color-on-sky:        #FFFFFF;
 
@@ -30,20 +30,20 @@
   --color-error:         #C0262D;   /* Rojo de los pétalos (errores de formulario) */
 
   /* ── Colores de Fondo y Superficie ── */
-  --color-dark:          #213D63;   /* Encabezado y pie */
+  --color-dark:          #152F50;   /* Encabezado y pie */
   --color-surface:       #FFFFFF;   /* Blanco limpio */
-  --color-neutral:       #FAF8F3;   /* Marfil de la interfaz de referencia */
+  --color-neutral:       #F4F9FF;   /* Superficie celeste suave */
   --color-neutral-dark:  #D7E0EB;   /* Bordes y separadores */
 
   /* ── Colores de Texto ── */
-  --color-text-primary:  #233348;
-  --color-text-secondary:#536479;
+  --color-text-primary:  #152F50;
+  --color-text-secondary:#435C78;
   --color-text-light:    #FFFFFF;   /* Blanco (sobre fondos oscuros) */
-  --color-text-muted:    #63738A;
+  --color-text-muted:    #526A83;
 
   /* ── Tipografía ── */
   --font-body:   'Inter', system-ui, -apple-system, sans-serif;
-  --font-display:'Playfair Display', Georgia, serif;
+  --font-display:'Inter', system-ui, -apple-system, sans-serif;
 
   --font-size-xs:   0.75rem;   /*  12px */
   --font-size-sm:   0.875rem;  /*  14px */

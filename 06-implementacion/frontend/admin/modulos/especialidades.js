@@ -124,7 +124,7 @@ function pintarTabla(cont) {
 function formulario(cont, e = null) {
   const nuevo = !e;
   e = e || { nombre: '', ciclo: 'auxiliar', duracion: '1 Año de estudio', duracion_corta: '1 Año', color: COLORES[0],
-             descripcion_corta: '', descripcion: '', requisitos: [], turnos: ['Mañana (7:30 – 12:30)', 'Tarde (14:00 – 18:45)'],
+             descripcion_corta: '', descripcion: '', requisitos: [], turnos: ['Mañana (7:30 a 12:30)', 'Tarde (14:00 a 18:45)'],
              estado: 'publicado', orden: (lista.at(-1)?.orden || 0) + 1 };
 
   const { d, cerrar } = abrirModal({

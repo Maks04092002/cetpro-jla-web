@@ -43,9 +43,9 @@ function pintar(cont) {
                 <tr>
                   <td data-titulo="Convocatoria"><strong>${c.titulo}</strong>
                     ${c.id === vigente ? html`<span class="pildora pildora--azul">${ico('megafono', 13)} En la web ahora</span>` : ''}</td>
-                  <td data-titulo="Fechas">${c.fecha_inicio ? fecha(c.fecha_inicio) : '—'} → ${c.fecha_fin ? fecha(c.fecha_fin) : 'sin cierre'}
+                  <td data-titulo="Fechas">${c.fecha_inicio ? fecha(c.fecha_inicio) : 'Sin fecha de inicio'} al ${c.fecha_fin ? fecha(c.fecha_fin) : 'sin fecha de cierre'}
                     ${c.fecha_fin && c.fecha_fin < hoy() ? html`<small class="tabla__sub">Cerrada</small>` : ''}</td>
-                  <td data-titulo="Vacantes">${c.vacantes ?? '—'}</td>
+                  <td data-titulo="Vacantes">${c.vacantes ?? 'Sin especificar'}</td>
                   <td data-titulo="Estado">${pildoraEstado(c.estado)}</td>
                   <td class="tabla__acciones">
                     <button type="button" class="btn-accion btn-accion--azul" data-editar="${c.id}" aria-label="Editar ${c.titulo}" title="Editar">${ico('lapiz', 17)}</button>

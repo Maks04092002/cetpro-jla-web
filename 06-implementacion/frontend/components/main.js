@@ -267,7 +267,8 @@ const ScrollSpy = (() => {
     const secciones = document.querySelectorAll('section[id]:not([hidden])');
     const enlacesNav = document.querySelectorAll('.nav__link');
 
-    let seccionActiva = null;
+    // Antes de alcanzar la portada (por ejemplo, bajo el aviso local), seguimos en Inicio.
+    let seccionActiva = 'inicio';
     const scrollY = window.scrollY + (document.getElementById('header')?.offsetHeight || 72) + 24;
 
     // Encontrar la sección cuyo top es menor al scroll actual

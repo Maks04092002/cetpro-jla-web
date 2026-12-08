@@ -216,7 +216,7 @@ function seccionConvocatorias(lista) {
   const filas = lista.map(c => `
             <li class="convocatoria-item">
               <div class="convocatoria-item__cabecera">
-                <strong>${esc(c.programa)}</strong>
+                <strong>${esc(String(c.programa ?? '').replace(/\s+[—–]\s+/g, ': '))}</strong>
                 <span class="convocatoria-item__chips">
                   <span class="turno-chip">Periodo ${esc(c.periodo)}</span>
                   <span class="turno-chip">Turno ${esc(c.turno)}</span>
@@ -293,11 +293,21 @@ function carruselInicio(imagenes, modo) {
 }
 
 /* ── Contactos (contenido.v_contactos): siempre como texto ───── */
+// Ajusta solo la presentación; conserva intactos los datos publicados y los teléfonos.
+function contactoVisible(c) {
+  const etiqueta = String(c.etiqueta ?? '')
+    .replace(/^(?:teléfono\s+)?fijo\s*[—–]\s*/i, 'Teléfono de ')
+    .replace(/^celular\s*[—–]\s*/i, 'Celular de ')
+    .replace(/\s+[—–]\s+/g, ': ');
+  const valor = String(c.valor ?? '').replace(/\s+[—–]\s+/g, /horario/i.test(etiqueta) ? ' a ' : ', ');
+  return { ...c, etiqueta, valor };
+}
+
 function tarjetasContacto(contactos) {
   if (!contactos.length) {
     return '<p class="contacto-vacio">Pronto publicaremos nuestros datos de contacto.</p>';
   }
-  return contactos.map(c => `
+  return contactos.map(contactoVisible).map(c => `
           <div class="contacto-card">
             <h3 class="contacto-card__title">${esc(c.etiqueta)}</h3>
             <p class="contacto-card__info">${esc(c.valor)}</p>
@@ -305,7 +315,7 @@ function tarjetasContacto(contactos) {
 }
 
 function listaContactoPie(contactos) {
-  return contactos.map(c => `
+  return contactos.map(contactoVisible).map(c => `
             <li class="footer__contact-item"><span><strong>${esc(c.etiqueta)}:</strong> ${esc(c.valor)}</span></li>`).join('');
 }
 
@@ -370,7 +380,7 @@ function bloqueDatos(programas, enlaces, youtubeVideo = '') {
       colorSoft: suave(p.color),
       descripcion: p.descripcion || p.descripcion_corta,
       requisitos: p.requisitos,
-      turnos: p.turnos,
+      turnos: p.turnos.map(t => String(t).replace(/\s+[—–]\s+/g, ' a ')),
       imagen: p.imagen,
       imagenReferencial: p.imagenReferencial,
     }])),
